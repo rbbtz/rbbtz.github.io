@@ -7,80 +7,89 @@
 <meta name="description" content="Six questions Rob Betz built answers to, with live pages and code.">
 <meta name="author" content="Rob Betz">
 <link rel="canonical" href="https://rbbtz.github.io/">
-<meta property="og:type" content="website"><meta property="og:title" content="Rob Betz, product manager"><meta property="og:description" content="Six questions Rob Betz built answers to, with live pages and code."><meta property="og:url" content="https://rbbtz.github.io/"><meta property="og:image" content="https://rbbtz.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6'%3E%3Cpath fill='%23cfc2ff' d='M0 0h3v2H0z'/%3E%3Cpath fill='%23ff3b30' d='M3 0h3v2H3z'/%3E%3Cpath fill='%2390e0c0' d='M0 2h3v2H0z'/%3E%3Cpath fill='%23dc0a17' d='M3 2h3v2H3z'/%3E%3Cpath fill='%23ff80a0' d='M0 4h3v2H0z'/%3E%3Cpath fill='%23ffd400' d='M3 4h3v2H3z'/%3E%3C/svg%3E">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="font/instrument-sans.woff2">
-<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website"><meta property="og:title" content="Rob Betz, product manager"><meta property="og:description" content="Six questions Rob Betz built answers to, with live pages and code."><meta property="og:url" content="https://rbbtz.github.io/"><meta property="og:image" content="https://rbbtz.github.io/img/share.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='28' cy='28' r='21' fill='%23f48067'/%3E%3Ccircle cx='72' cy='28' r='21' fill='%23253122'/%3E%3Ccircle cx='28' cy='72' r='21' fill='%23a5c8d1'/%3E%3Ccircle cx='72' cy='72' r='21' fill='%23437742'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="font/google-sans-flex.woff2">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
-  <h1>Six questions I built answers to</h1>
+  <h1>Six questions<br>I built answers to</h1>
   <p>I'm Rob Betz, a product manager in Brooklyn. Each project starts with a question someone needs answered. I build a working page, test it and say plainly where it falls short.</p>
 </header>
-<nav aria-label="Projects"><a class="four-tries" href="#four-tries">Four Tries</a><a class="first-glance" href="#first-glance">First Glance</a><a class="second-look" href="#second-look">Second Look</a><a class="ce-credit-tracker" href="#ce-credit-tracker">CE Credit Tracker</a><a class="true-spend" href="#true-spend">True Spend</a><a class="shady-side" href="#shady-side">Shady Side</a></nav>
+<nav class="beads" aria-label="Projects"><a class="four-tries" href="#four-tries"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="31" cy="31" r="17" fill="var(--ink)"/><circle cx="69" cy="31" r="17" fill="var(--ink)"/><circle cx="31" cy="69" r="17" fill="var(--ink)"/><circle cx="69" cy="69" r="13.5" fill="none" stroke="#fff" stroke-width="7"/></svg><span>Four Tries</span></a><a class="first-glance" href="#first-glance"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50C22 26 36 20 50 20s28 6 42 30C78 74 64 80 50 80S22 74 8 50Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><g class="pupil"><circle cx="50" cy="50" r="19" fill="var(--ink)"/><circle cx="50" cy="50" r="8" fill="var(--c)"/></g></svg><span>First Glance</span></a><a class="second-look" href="#second-look"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-38 50 50)"><path d="M50 30H31a20 20 0 0 0 0 40h19Z" fill="#fff"/><path d="M50 30h19a20 20 0 0 1 0 40H50Z" fill="var(--ink)"/></g></svg><span>Second Look</span></a><a class="ce-credit-tracker" href="#ce-credit-tracker"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-width="21" transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="28" stroke="#fff" pathLength="12" stroke-dasharray=".8 .2"/><circle cx="50" cy="50" r="28" stroke="var(--a)" pathLength="12" stroke-dasharray=".8 .2 .8 .2 .8 .2 .8 .2 .8 .2 .8 .2 .8 5.2"/></g></svg><span>CE Credit Tracker</span></a><a class="true-spend" href="#true-spend"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="#fff"/><circle cx="59" cy="57" r="24" fill="var(--ink)"/></svg><span>True Spend</span></a><a class="shady-side" href="#shady-side"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="sun"><circle cx="50" cy="50" r="36" fill="#fff"/><path d="M50 14a36 36 0 0 1 0 72Z" fill="var(--ink)"/></g></svg><span>Shady Side</span></a></nav>
 <main>
-  <section id="four-tries" class="band four-tries">
+  <section id="four-tries" class="card four-tries">
     <div class="ask">
+      <p class="tag"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="31" cy="31" r="17" fill="var(--ink)"/><circle cx="69" cy="31" r="17" fill="var(--ink)"/><circle cx="31" cy="69" r="17" fill="var(--ink)"/><circle cx="69" cy="69" r="13.5" fill="none" stroke="#fff" stroke-width="7"/></svg>Four Tries</p>
       <h2>If an AI agent gets it right once, will it get it right again?</h2>
       <p class="answer">Often not. The best of nine models got 55% of calls right, but only 35% of jobs right on all four tries.</p>
       <p>I recounted 3,492 recorded calls and kept only models whose published scores I could match.</p>
-      <p class="go"><a class="open" href="https://rbbtz.github.io/four-tries/">Open Four Tries</a> <a href="https://github.com/rbbtz/four-tries">Code<span class="sr"> for Four Tries</span></a> <a href="memo/">Read the decision memo</a></p>
+      <p class="go"><a class="open" href="https://rbbtz.github.io/four-tries/">Open it<span class="sr">: Four Tries</span></a> <a href="https://github.com/rbbtz/four-tries">Code<span class="sr"> for Four Tries</span></a> <a href="memo/">Read the decision memo</a></p>
     </div>
-    <a class="pic" href="https://rbbtz.github.io/four-tries/" tabindex="-1" aria-hidden="true"><img src="img/four-tries.jpg" alt="" width="1200" height="630"></a>
+    <a class="pic" href="https://rbbtz.github.io/four-tries/" tabindex="-1" aria-hidden="true"><img src="img/four-tries.jpg?v=2" alt="" width="1200" height="630"></a>
   </section>
-  <section id="first-glance" class="band first-glance">
+  <section id="first-glance" class="card first-glance">
     <div class="ask">
+      <p class="tag"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50C22 26 36 20 50 20s28 6 42 30C78 74 64 80 50 80S22 74 8 50Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><g class="pupil"><circle cx="50" cy="50" r="19" fill="var(--ink)"/><circle cx="50" cy="50" r="8" fill="var(--c)"/></g></svg>First Glance</p>
       <h2>Will anyone see this button?</h2>
       <p class="answer">Drop in a design and it predicts where people look first. On 85% of 108 designs it had never seen, its top spot was a place people really looked.</p>
       <p>Always guessing the usual spot is right 40% of the time, so that is the score to beat.</p>
-      <p class="go"><a class="open" href="https://rbbtz.github.io/first-glance/">Open First Glance</a> <a href="https://github.com/rbbtz/first-glance">Code<span class="sr"> for First Glance</span></a></p>
+      <p class="go"><a class="open" href="https://rbbtz.github.io/first-glance/">Open it<span class="sr">: First Glance</span></a> <a href="https://github.com/rbbtz/first-glance">Code<span class="sr"> for First Glance</span></a></p>
     </div>
-    <a class="pic" href="https://rbbtz.github.io/first-glance/" tabindex="-1" aria-hidden="true"><img src="img/first-glance.jpg" alt="" width="1200" height="630" loading="lazy"></a>
+    <a class="pic" href="https://rbbtz.github.io/first-glance/" tabindex="-1" aria-hidden="true"><img src="img/first-glance.jpg?v=2" alt="" width="1200" height="630" loading="lazy"></a>
   </section>
-  <section id="second-look" class="band second-look">
+  <section id="second-look" class="card second-look">
     <div class="ask">
+      <p class="tag"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-38 50 50)"><path d="M50 30H31a20 20 0 0 0 0 40h19Z" fill="#fff"/><path d="M50 30h19a20 20 0 0 1 0 40H50Z" fill="var(--ink)"/></g></svg>Second Look</p>
       <h2>Which safety recall should a hospital read first?</h2>
       <p class="answer">Reading the top 40% of the model's list catches 85% of dangerous recalls. It still misses 107, so use it to choose what to read first and never what to skip.</p>
       <p>Tested on 3,665 FDA recalls from years the model never saw.</p>
-      <p class="go"><a class="open" href="https://rbbtz.github.io/second-look/">Open Second Look</a> <a href="https://github.com/rbbtz/second-look">Code<span class="sr"> for Second Look</span></a></p>
+      <p class="go"><a class="open" href="https://rbbtz.github.io/second-look/">Open it<span class="sr">: Second Look</span></a> <a href="https://github.com/rbbtz/second-look">Code<span class="sr"> for Second Look</span></a></p>
     </div>
-    <a class="pic" href="https://rbbtz.github.io/second-look/" tabindex="-1" aria-hidden="true"><img src="img/second-look.jpg" alt="" width="1200" height="630" loading="lazy"></a>
+    <a class="pic" href="https://rbbtz.github.io/second-look/" tabindex="-1" aria-hidden="true"><img src="img/second-look.jpg?v=2" alt="" width="1200" height="630" loading="lazy"></a>
   </section>
-  <section id="ce-credit-tracker" class="band ce-credit-tracker">
+  <section id="ce-credit-tracker" class="card ce-credit-tracker">
     <div class="ask">
+      <p class="tag"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-width="21" transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="28" stroke="#fff" pathLength="12" stroke-dasharray=".8 .2"/><circle cx="50" cy="50" r="28" stroke="var(--a)" pathLength="12" stroke-dasharray=".8 .2 .8 .2 .8 .2 .8 .2 .8 .2 .8 .2 .8 5.2"/></g></svg>CE Credit Tracker</p>
       <h2>Who will miss a license renewal over one missing course?</h2>
       <p class="answer">A physician can log 50 hours against a requirement of 48 and still fall short. This names the missing course while there is time to book it.</p>
       <p>Each rule links to its state board. The clinicians are synthetic. <a href="https://rbbtz.github.io/ce-credit-tracker/try.html">Track renewals for a living? Test it</a>.</p>
-      <p class="go"><a class="open" href="https://rbbtz.github.io/ce-credit-tracker/">Open CE Credit Tracker</a> <a href="https://github.com/rbbtz/ce-credit-tracker">Code<span class="sr"> for CE Credit Tracker</span></a></p>
+      <p class="go"><a class="open" href="https://rbbtz.github.io/ce-credit-tracker/">Open it<span class="sr">: CE Credit Tracker</span></a> <a href="https://github.com/rbbtz/ce-credit-tracker">Code<span class="sr"> for CE Credit Tracker</span></a></p>
     </div>
-    <a class="pic" href="https://rbbtz.github.io/ce-credit-tracker/" tabindex="-1" aria-hidden="true"><img src="img/ce-credit-tracker.jpg" alt="" width="1200" height="630" loading="lazy"></a>
+    <a class="pic" href="https://rbbtz.github.io/ce-credit-tracker/" tabindex="-1" aria-hidden="true"><img src="img/ce-credit-tracker.jpg?v=2" alt="" width="1200" height="630" loading="lazy"></a>
   </section>
-  <section id="true-spend" class="band true-spend">
+  <section id="true-spend" class="card true-spend">
     <div class="ask">
+      <p class="tag"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="#fff"/><circle cx="59" cy="57" r="24" fill="var(--ink)"/></svg>True Spend</p>
       <h2>How much did the month really cost?</h2>
       <p class="answer">In the sample account, the bank shows $4,786 going out. Real spending was $2,916, once transfers, card payments and refunds come out.</p>
       <p>The page matches a separate SQL version to the cent for all twelve months. The transactions are invented.</p>
-      <p class="go"><a class="open" href="https://rbbtz.github.io/true-spend/">Open True Spend</a> <a href="https://github.com/rbbtz/true-spend">Code<span class="sr"> for True Spend</span></a></p>
+      <p class="go"><a class="open" href="https://rbbtz.github.io/true-spend/">Open it<span class="sr">: True Spend</span></a> <a href="https://github.com/rbbtz/true-spend">Code<span class="sr"> for True Spend</span></a></p>
     </div>
-    <a class="pic" href="https://rbbtz.github.io/true-spend/" tabindex="-1" aria-hidden="true"><img src="img/true-spend.jpg" alt="" width="1200" height="630" loading="lazy"></a>
+    <a class="pic" href="https://rbbtz.github.io/true-spend/" tabindex="-1" aria-hidden="true"><img src="img/true-spend.jpg?v=2" alt="" width="1200" height="630" loading="lazy"></a>
   </section>
-  <section id="shady-side" class="band shady-side">
+  <section id="shady-side" class="card shady-side">
     <div class="ask">
+      <p class="tag"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="sun"><circle cx="50" cy="50" r="36" fill="#fff"/><path d="M50 14a36 36 0 0 1 0 72Z" fill="var(--ink)"/></g></svg>Shady Side</p>
       <h2>Which side of the street is in the shade?</h2>
       <p class="answer">On 300 random Brooklyn walks at 5 pm in July, it cut time in the sun from 8 minutes to 4. The walks took about 2 minutes longer.</p>
       <p>The page also shows 1 pm, when it barely helps.</p>
-      <p class="go"><a class="open" href="https://rbbtz.github.io/shady-side/">Open Shady Side</a> <a href="https://github.com/rbbtz/shady-side">Code<span class="sr"> for Shady Side</span></a></p>
+      <p class="go"><a class="open" href="https://rbbtz.github.io/shady-side/">Open it<span class="sr">: Shady Side</span></a> <a href="https://github.com/rbbtz/shady-side">Code<span class="sr"> for Shady Side</span></a></p>
     </div>
-    <a class="pic" href="https://rbbtz.github.io/shady-side/" tabindex="-1" aria-hidden="true"><img src="img/shady-side.jpg" alt="" width="1200" height="630" loading="lazy"></a>
+    <a class="pic" href="https://rbbtz.github.io/shady-side/" tabindex="-1" aria-hidden="true"><img src="img/shady-side.jpg?v=2" alt="" width="1200" height="630" loading="lazy"></a>
   </section>
   <section class="about">
     <h2>About me</h2>
     <div>
-      <p>I have managed products for galleries and artists, and projects in continuing medical education. That work included scoping integrations from API documents, helping clients through broken inventory imports and using SQL to guide product decisions.</p>
+      <p>My most recent work is in wearable technology and sports safety, where I led a protective headgear product from requirements to public release. Before that I managed software for galleries and artists, and projects in continuing medical education.</p>
+      <p>I have scoped integrations from API documents, helped clients through broken inventory imports and used SQL to guide product decisions.</p>
       <p>I trained in painting and art history. It shows here: every project gets a visual idea drawn from its own subject.</p>
       <p>These are independent projects that use public or invented data. <a href="https://github.com/rbbtz">More of my work is on GitHub</a>.</p>
     </div>
   </section>
 </main>
+<nav class="dock" aria-label="Jump to a project"><a class="four-tries" href="#four-tries"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="31" cy="31" r="17" fill="var(--ink)"/><circle cx="69" cy="31" r="17" fill="var(--ink)"/><circle cx="31" cy="69" r="17" fill="var(--ink)"/><circle cx="69" cy="69" r="13.5" fill="none" stroke="#fff" stroke-width="7"/></svg><span>Four Tries</span></a><a class="first-glance" href="#first-glance"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50C22 26 36 20 50 20s28 6 42 30C78 74 64 80 50 80S22 74 8 50Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><g class="pupil"><circle cx="50" cy="50" r="19" fill="var(--ink)"/><circle cx="50" cy="50" r="8" fill="var(--c)"/></g></svg><span>First Glance</span></a><a class="second-look" href="#second-look"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-38 50 50)"><path d="M50 30H31a20 20 0 0 0 0 40h19Z" fill="#fff"/><path d="M50 30h19a20 20 0 0 1 0 40H50Z" fill="var(--ink)"/></g></svg><span>Second Look</span></a><a class="ce-credit-tracker" href="#ce-credit-tracker"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-width="21" transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="28" stroke="#fff" pathLength="12" stroke-dasharray=".8 .2"/><circle cx="50" cy="50" r="28" stroke="var(--a)" pathLength="12" stroke-dasharray=".8 .2 .8 .2 .8 .2 .8 .2 .8 .2 .8 .2 .8 5.2"/></g></svg><span>CE Credit Tracker</span></a><a class="true-spend" href="#true-spend"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="#fff"/><circle cx="59" cy="57" r="24" fill="var(--ink)"/></svg><span>True Spend</span></a><a class="shady-side" href="#shady-side"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="sun"><circle cx="50" cy="50" r="36" fill="#fff"/><path d="M50 14a36 36 0 0 1 0 72Z" fill="var(--ink)"/></g></svg><span>Shady Side</span></a></nav>
+<script src="home.js?v=2"></script>
 </body>
 </html>

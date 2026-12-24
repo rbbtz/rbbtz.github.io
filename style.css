@@ -1,97 +1,106 @@
-/* Six projects, six colors. Each band borrows its color from the project it opens. */
+/* Six projects, six soft shapes. The same shapes lead the page, label each card and steer the dock. */
 @font-face {
-  font-family: "Instrument Sans";
-  src: url("font/instrument-sans.woff2") format("woff2");
-  font-weight: 400 700;
-  font-stretch: 75% 100%;
+  font-family: "Google Sans Flex";
+  src: url("font/google-sans-flex.woff2") format("woff2");
+  font-weight: 1 1000;
   font-display: swap;
 }
 /* Arial sized to match, so the page does not move when the font arrives. */
 @font-face {
   font-family: "Backup";
   src: local("Arial"), local("Liberation Sans"), local("Roboto");
-  size-adjust: 100%;
+  size-adjust: 101%;
 }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: #fff; color: #000; font: 450 18px/1.5 "Instrument Sans", "Backup", sans-serif; --pad: clamp(20px, 4vw, 64px); }
-h1, h2, p, ul { margin: 0; padding: 0; }
-a { color: inherit; text-underline-offset: 3px; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+body { margin: 0; background: #fff; color: var(--ink); font: 430 18px/1.5 "Google Sans Flex", "Backup", sans-serif; font-variation-settings: "ROND" 100; --gap: clamp(8px, 1vw, 14px); --pad: clamp(24px, 4.4vw, 72px); --spring: linear(0, .32 8%, .78 18%, 1.05 28%, 1.09 34%, 1.03 48%, .99 62%, 1); }
+h1, h2, p { margin: 0; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid #000; outline-offset: 4px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-header { padding: clamp(28px, 5vw, 76px) var(--pad) clamp(32px, 4vw, 56px); display: grid; grid-template-columns: 1.7fr 1fr; gap: 28px clamp(32px, 6vw, 100px); align-items: end; }
-h1 { font-size: clamp(58px, 9.4vw, 158px); line-height: .88; letter-spacing: -.055em; font-weight: 700; text-wrap: balance; }
-header p { max-width: 40ch; font-size: 20px; }
+/* Sanzo Wada, A Dictionary of Color Combinations, no. 341, with the pale yellow of no. 320, which shares its blue. */
+:root { --ink: #253122; --green: #437742; --coral: #f48067; --blue: #a5c8d1; --pale: #f5ecc2; }
+.four-tries { --c: var(--blue); }
+.first-glance { --c: var(--coral); }
+.second-look { --c: var(--pale); }
+.ce-credit-tracker { --c: var(--ink); --on: #fff; --a: var(--coral); --go: var(--coral); --go-on: var(--ink); }
+.true-spend { --c: var(--blue); }
+.shady-side { --c: var(--green); --on: #fff; --a: var(--ink); --go: #fff; --go-on: var(--ink); }
 
-nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: sticky; top: 0; z-index: 2; }
-nav a { padding: 14px 16px; font-weight: 650; font-size: 16px; text-decoration: none; white-space: nowrap; }
-nav a:hover { text-decoration: underline; }
+header { padding: clamp(24px, 3.4vw, 52px) var(--pad) clamp(28px, 3vw, 46px); }
+h1 { font-size: clamp(54px, 10.6vw, 190px); line-height: .99; letter-spacing: -.055em; font-weight: 680; }
+header p { text-wrap: balance; max-width: 62ch; margin-top: clamp(18px, 2vw, 30px); font-size: clamp(18px, 1.45vw, 21px); }
 
-.four-tries { background: #cfc2ff; }
-.first-glance { background: #ff3b30; }
-.second-look { background: #90e0c0; color: #4e0f2b; }
-.ce-credit-tracker { background: #000; color: #fff; }
-.true-spend { background: #ff80a0; color: #16147e; }
-.shady-side { background: #ffd400; }
+/* The beads. Each has its own outline and relaxes into a circle when touched. */
+.beads { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); padding: 0 var(--gap); }
+.beads a { aspect-ratio: 1; background: var(--c); color: var(--on, var(--ink)); display: grid; place-items: center; position: relative; text-decoration: none; border-radius: var(--r); transition: border-radius .6s var(--spring), scale .6s var(--spring); }
+.beads .four-tries { --r: 34%; }
+.beads .first-glance { --r: 50% 18% 50% 18%; }
+.beads .second-look { --r: 50%; }
+.beads .ce-credit-tracker { --r: 34%; }
+.beads .true-spend { --r: 50% 50% 18% 50%; }
+.beads .shady-side { --r: 50%; }
+.beads svg { width: 62%; translate: 0 -6%; }
+.beads span { position: absolute; bottom: 13%; left: 0; right: 0; text-align: center; font-weight: 620; font-size: clamp(12px, 1.2vw, 17px); letter-spacing: -.01em; }
+.beads a:hover, .beads a:focus-visible { --r: 50%; scale: 1.035; z-index: 1; }
+.beads .second-look:hover, .beads .shady-side:hover, .beads .second-look:focus-visible, .beads .shady-side:focus-visible { --r: 34%; }
+.sun, .pupil { transform-box: view-box; transform-origin: 50% 50%; transition: rotate .9s var(--spring), translate .25s ease-out; }
+a:hover .sun { rotate: 180deg; }
 
-.band { display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(32px, 5vw, 88px); align-items: center; padding: clamp(48px, 7vw, 112px) var(--pad); scroll-margin-top: 52px; }
-.band h2 { font-size: clamp(38px, 4.9vw, 80px); line-height: .96; letter-spacing: -.045em; font-weight: 700; text-wrap: balance; }
-.answer { font-size: 21px; line-height: 1.42; font-weight: 550; margin: 26px 0 14px; max-width: 44ch; }
+main { display: grid; gap: var(--gap); padding: var(--gap); }
+.card { background: var(--c); color: var(--on, var(--ink)); border-radius: clamp(34px, 5vw, 80px); display: grid; grid-template-columns: 1fr 1.08fr; gap: 32px clamp(28px, 4vw, 72px); align-items: center; padding: clamp(24px, 4vw, 64px); scroll-margin-top: var(--gap); }
+.tag { display: flex; align-items: center; gap: 12px; font-weight: 620; font-size: 19px; }
+.tag svg { width: 52px; flex: none; }
+.card h2 { font-size: clamp(36px, 4.7vw, 78px); line-height: .94; letter-spacing: -.05em; font-weight: 660; text-wrap: balance; margin-top: clamp(18px, 2.4vw, 36px); }
+.answer { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; font-weight: 540; margin: 22px 0 12px; max-width: 44ch; }
 .ask > p { max-width: 50ch; }
-.go { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; font-weight: 650; }
-.open { background: #000; color: #fff; text-decoration: none; padding: 14px 22px; }
-.open:hover { text-decoration: underline; }
-.second-look .open { background: #4e0f2b; }
-.ce-credit-tracker .open { background: #dc0a17; }
-.true-spend .open { background: #16147e; }
-.pic { display: block; }
-.pic img { display: block; width: 100%; height: auto; border: 6px solid #fff; }
+.go { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; font-weight: 600; }
+.go a { padding: 13px 24px; border-radius: 99px; border: 2px solid currentColor; text-decoration: none; transition: border-radius .5s var(--spring); }
+.go a:hover { border-radius: 14px; }
+.go .open { background: var(--go, var(--ink)); border-color: var(--go, var(--ink)); color: var(--go-on, #fff); }
+.pic { display: block; overflow: hidden; border-radius: clamp(24px, 3.2vw, 52px); background: #fff; padding: clamp(6px, .7vw, 10px); transition: border-radius .6s var(--spring); }
+.pic img { display: block; width: 100%; height: auto; border-radius: clamp(18px, 2.6vw, 43px); }
 
-.about { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(32px, 5vw, 88px); padding: clamp(48px, 7vw, 112px) var(--pad); }
-.about h2 { font-size: clamp(38px, 4.9vw, 80px); line-height: .96; letter-spacing: -.045em; }
+.about { background: var(--pale); border-radius: clamp(34px, 5vw, 80px); display: grid; grid-template-columns: 1fr 1.08fr; gap: 24px clamp(28px, 4vw, 72px); padding: clamp(28px, 5vw, 84px) clamp(24px, 4vw, 64px) clamp(110px, 10vw, 150px); }
+.about h2 { font-size: clamp(44px, 6vw, 100px); line-height: .9; letter-spacing: -.055em; font-weight: 660; }
 .about p { max-width: 58ch; }
 .about p + p { margin-top: 16px; }
 
-@media (max-width: 860px) {
-  header, .band, .about { grid-template-columns: minmax(0, 1fr); }
-  nav { grid-template-columns: repeat(3, minmax(0, 1fr)); position: static; }
-  nav a { font-size: 13px; padding: 12px 8px; letter-spacing: -.01em; }
-  .pic { order: -1; }
-  .band { scroll-margin-top: 0; padding-top: 28px; }
+/* The dock: the same six shapes, always within reach once the beads have scrolled away. */
+.dock { position: fixed; z-index: 5; bottom: 14px; left: 50%; translate: -50% 0; display: flex; gap: 4px; padding: 7px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px #0002, 0 10px 34px #0003; transition: translate .5s var(--spring), visibility .5s; }
+.dock.away { translate: -50% 110px; visibility: hidden; }
+.dock a { width: 46px; height: 46px; border-radius: 50%; background: var(--c); display: grid; place-items: center; transition: border-radius .45s var(--spring), width .45s var(--spring); }
+.dock svg { width: 34px; }
+.dock span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.dock a:hover { border-radius: 14px; }
+.dock a[aria-current] { width: 74px; border-radius: 23px; }
+
+/* Smoother corners where the browser can draw them. */
+@supports (corner-shape: squircle) {
+  .card, .about, .pic, .pic img { corner-shape: squircle; }
+  .card, .about { border-radius: clamp(48px, 7.5vw, 120px); }
+  .pic { border-radius: clamp(32px, 4.6vw, 74px); }
+  .pic img { border-radius: clamp(27px, 4vw, 65px); }
 }
 
-/* The memo: white on black, and two pages when printed. */
-.memo { background: #000; color: #fff; }
-.memo main { max-width: 760px; margin: 0 auto; padding: clamp(28px, 6vw, 80px) 24px; }
-.memo h1 { font-size: clamp(42px, 6.4vw, 66px); line-height: .96; }
-.memo .lead { font-size: 25px; line-height: 1.3; font-weight: 600; margin: 22px 0 10px; color: #cfc2ff; }
-.memo .by { color: #c8c8c8; font-size: 16px; }
-.memo h2 { font-size: 23px; letter-spacing: -.02em; margin: 32px 0 6px; }
-.memo ul { padding-left: 20px; }
-.memo li { margin: 7px 0; }
-.memo p + p, .memo ul + p { margin-top: 10px; }
-.memo table { width: 100%; border-collapse: collapse; margin: 22px 0 8px; }
-.memo th, .memo td { text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid #6b6b6b; font-variant-numeric: tabular-nums; }
-.memo tbody th { font-weight: 500; }
-.memo td { font-weight: 650; }
-.memo .note { font-size: 15px; color: #c8c8c8; }
-.memo .links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 600; }
-@page { size: letter; margin: 0; }
-@media print {
-  html, body.memo { background: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body.memo { font-size: 12pt; line-height: 1.42; }
-  .memo h2.turn { break-before: page; padding-top: .8in; }
-  .memo main { max-width: none; padding: 0 .85in; }
-  .memo h1 { font-size: 29pt; padding-top: .7in; }
-  .memo .lead { font-size: 14.5pt; margin: 10pt 0 5pt; }
-  .memo .by, .memo .note { font-size: 10pt; }
-  .memo h2 { font-size: 13pt; margin: 12pt 0 2pt; break-after: avoid; }
-  .memo li { margin: 3pt 0; }
-  .memo p + p, .memo ul + p { margin-top: 5pt; }
-  .memo table { margin: 9pt 0 3pt; break-inside: avoid; }
-  .memo th, .memo td { padding: 3.5pt 10pt 3.5pt 0; }
-  .memo .screen { display: none; }
-  .memo .links { margin-top: 10pt; }
+@media (min-width: 861px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  /* Cards stack like cut paper: each one holds still while the next slides over it. */
+  .card { position: sticky; top: var(--gap); min-height: min(86vh, 820px); }
+  .about { position: relative; }
+}
+@media (max-width: 860px) {
+  h1 { font-size: 11.5vw; }
+  .card, .about { grid-template-columns: minmax(0, 1fr); }
+  .beads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pic { order: -1; }
+  .card { padding: 14px 14px 26px; gap: 20px; }
+  .ask { padding: 0 10px; }
+  .dock a { width: 42px; height: 42px; }
+  .dock a[aria-current] { width: 58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
 }
