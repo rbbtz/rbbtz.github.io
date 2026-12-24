@@ -333,4 +333,74 @@
   const ready = Promise.race([document.fonts.load('720 40px "Google Sans Flex"').catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);
   ready.then(() => { known.clear(); fit(); addEventListener('resize', fit); });
   document.fonts.ready.then(() => { known.clear(); cache.clear(); if (W) { const t = shownText; shownText = ''; print(t); figures(); } });
+
+  // Take it offline. sw.js answers when the network cannot; this fills its shelf.
+  const saveButton = document.querySelector('#save');
+  const say = document.querySelector('#offline-say');
+  const remember = (v) => { try { if (v) localStorage.setItem('offline', v); return localStorage.getItem('offline'); } catch { return null; } };
+  const fetchAll = async () => {
+    const list = await (await fetch('/offline.json', { cache: 'no-cache' })).json();
+    const store = await caches.open('portfolio');
+    list.files.push('/offline.json');
+    const jobs = new Set(list.files.map((f) => new URL(f, location.origin).href));
+    // Read each page as it is today, in case a project has changed since the list was made.
+    await Promise.all(list.files.filter((f) => f.endsWith('/') || f.endsWith('.html')).map(async (f) => {
+      const url = new URL(f, location.origin).href;
+      const page = new DOMParser().parseFromString(await (await fetch(url)).text(), 'text/html');
+      for (const el of page.querySelectorAll('script[src], link[rel="stylesheet"], link[rel="modulepreload"], link[rel="preload"], img[src]')) {
+        const at = new URL(el.getAttribute('src') || el.getAttribute('href'), url);
+        if (at.origin === location.origin || at.hostname === 'fonts.googleapis.com') jobs.add(at.href);
+      }
+    }));
+    const queue = [...jobs];
+    let done = 0, missed = 0;
+    const grab = async (url) => {
+      const r = await fetch(url, { cache: 'no-cache', mode: 'cors' });
+      if (!r.ok) throw new Error(url);
+      if (new URL(url).hostname === 'fonts.googleapis.com') {
+        const css = await r.clone().text();
+        for (const block of css.split('@font-face').slice(1))
+          if (!block.includes('unicode-range') || block.includes('U+0000')) for (const m of block.matchAll(/url\((https:[^)]+)\)/g)) if (!jobs.has(m[1])) { jobs.add(m[1]); queue.push(m[1]); }
+      }
+      await store.put(url, r);
+    };
+    const worker = async () => {
+      while (queue.length) {
+        const url = queue.shift();
+        try { await grab(url); } catch { try { await grab(url); } catch { missed++; console.warn('Not saved:', url); } }
+        done++;
+        saveButton.textContent = `${Math.floor((done / jobs.size) * 100)}%`;
+      }
+    };
+    await Promise.all(Array.from({ length: 6 }, worker));
+    return missed;
+  };
+  if ('serviceWorker' in navigator && 'caches' in window && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    const rest = () => {
+      const had = remember();
+      saveButton.disabled = false;
+      saveButton.textContent = had ? 'Save again' : 'Save';
+      if (had) say.textContent = 'Saved on this device. All thirty projects open without internet.';
+    };
+    fetch('/offline.json').then((r) => r.json()).then((l) => {
+      if (!remember()) say.textContent = `Save all thirty projects to this device and open them without internet. About ${l.mb} MB.`;
+    }).catch(() => {});
+    saveButton.hidden = false;
+    rest();
+    saveButton.addEventListener('click', async () => {
+      saveButton.disabled = true;
+      saveButton.textContent = '0%';
+      try {
+        const missed = await fetchAll();
+        navigator.storage?.persist?.().catch(() => {});
+        if (missed) throw new Error('missed');
+        remember('yes');
+        rest();
+      } catch {
+        rest();
+        say.textContent = navigator.onLine ? 'Some files did not arrive. Save again to finish.' : 'There is no connection right now. Try again online.';
+      }
+    });
+  }
 })();

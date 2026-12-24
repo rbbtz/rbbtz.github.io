@@ -118,6 +118,9 @@ main { padding: var(--gap); }
 .tools { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .tools a { display: block; padding: 7px 14px; border-radius: 99px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; transition: border-radius .5s var(--spring); }
 .tools a:hover { border-radius: 8px; text-decoration: underline; }
+#save { font: inherit; font-weight: 640; color: var(--ink); background: #fff; border: 0; border-radius: 99px; padding: 11px 24px; cursor: pointer; font-variant-numeric: tabular-nums; transition: border-radius .5s var(--spring); }
+#save:hover { border-radius: 12px; }
+#save:disabled { cursor: progress; }
 .wall.picked .end { display: none; }
 ::view-transition-group(*) { animation-duration: .42s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 
