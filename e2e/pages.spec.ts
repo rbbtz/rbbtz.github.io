@@ -36,6 +36,9 @@ test('search works from the keyboard', async ({ page, isMobile }) => {
   await expect(page.getByRole('option')).toHaveCount(2);
   await page.keyboard.press('Escape');
   await expect(box).toBeHidden();
+  // Opening it again has to work the same way.
+  await page.keyboard.press('Control+k');
+  await expect(box).toBeFocused();
 });
 
 test('notes open from a tile and close again', async ({ page }) => {

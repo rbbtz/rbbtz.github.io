@@ -87,7 +87,12 @@ function Panel() {
     };
     return () => { asked = undefined; };
   }, []);
-  useEffect(() => { if (want && !dialog.current?.open) dialog.current?.showModal(); }, [want]);
+  useEffect(() => {
+    if (!want || dialog.current?.open) return;
+    dialog.current?.showModal();
+    // Opening a dialog moves focus to its first button. On a second visit the search box is already there, so give it back.
+    dialog.current?.querySelector('input')?.focus();
+  }, [want]);
   const project = want?.view === 'notes' ? list?.find((p) => p.id === want.id) : undefined;
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: Escape already closes a dialog, this adds a click outside it
