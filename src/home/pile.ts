@@ -7,7 +7,7 @@ const now = need('.now');
 type Item = Disc & { el: HTMLAnchorElement; fields: string[] };
 const items: Item[] = every<HTMLAnchorElement>('.pile a').map((el, i) => Object.assign(disc(i), { el, fields: (el.dataset.f ?? '').split(' ') }));
 let W = 0, H = 0, calm = 0, last = 0, running = false;
-let held: Item | null = null, up: Item | null = null;
+let held: Item | null = null, up: Item | null = null, tapped = false;
 let leaving: ReturnType<typeof setTimeout> | undefined;
 
 /** Points at a circle: its question fills the poster and its color fills the page. */
@@ -16,6 +16,7 @@ function point(d: Item | null) {
   if (up === d) return;
   up?.el.classList.remove('up');
   up = d;
+  tapped = false;
   if (!d) {
     delete hero.dataset.g;
     print(title);
@@ -27,6 +28,12 @@ function point(d: Item | null) {
   b.textContent = `${d.el.dataset.n}. `;
   now.replaceChildren(b, d.el.dataset.a ?? '');
   print(d.el.getAttribute('aria-label') ?? '');
+}
+/** On a touch screen the first tap asks the question and the second opens the answer. */
+function ask(d: Item) {
+  point(d);
+  tapped = true;
+  now.append(' Tap again to open.');
 }
 function draw() {
   for (const d of items) {
@@ -128,22 +135,32 @@ for (const d of items) {
     if (moved) {
       e.preventDefault();
       moved = false;
-    } else if (touch && was !== d) {
-      // On a touch screen the first tap asks the question and the second opens the answer.
+    } else if (touch && was !== d && e.isTrusted) {
       e.preventDefault();
-      point(d);
-      now.append(' Tap again to open.');
+      ask(d);
     }
   });
 }
-hero.addEventListener('click', (e) => { if (!(e.target as Element).closest('.pile a')) point(null); });
+hero.addEventListener('click', (e) => {
+  const on = e.target as Element;
+  if (on.closest('.pile a')) return;
+  if (!tapped || !up) return point(null);
+  // The second tap can land anywhere but the buttons. A near miss on another circle still counts as that circle.
+  if (on.closest('.row')) return;
+  const box = hero.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+  const near = items.find((d) => !d.gone && Math.hypot(d.x - x, d.y - y) < d.r + 10);
+  if (near && near !== up) ask(near);
+  else up.el.click();
+});
+// Coming back from a project starts fresh.
+addEventListener('pageshow', (e) => { if (e.persisted) point(null); });
 // In a background tab or after a long scroll the pile sleeps. Wake it only if something is still in the air.
 new IntersectionObserver(([e]) => { if (e.isIntersecting && W && calm <= 50) wake(); }).observe(hero);
 
 let width = 0;
 function lay() {
   figures();
-  if (innerWidth === width && W && Math.abs(hero.clientHeight - H) < 90) return;
+  if (innerWidth === width && W && hero.clientHeight === H) return;
   const first = !W;
   width = innerWidth;
   reprint();
@@ -155,6 +172,8 @@ ready.then(() => {
   reprint({ font: true });
   lay();
   addEventListener('resize', lay);
+  // Phone toolbars change the height without a resize event, and the floor has to follow.
+  new ResizeObserver(lay).observe(hero);
 });
 // A font that lands after the first layout changes every width, so measure again.
 const remeasure = () => {
