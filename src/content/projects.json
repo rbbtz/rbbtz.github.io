@@ -1,0 +1,571 @@
+[
+  {
+    "id": "patch-first",
+    "name": "Patch First",
+    "ground": "ink",
+    "fields": [
+      "dev"
+    ],
+    "question": "A scanner found 92 holes. Which one can't wait?",
+    "answer": "Only one of the 92 is on the government list of holes used in attacks. It read the 112 packages in Apache Superset 3.0.0.",
+    "glyph": "<g transform=\"rotate(-42 50 50)\"><rect x=\"4\" y=\"32\" width=\"92\" height=\"36\" rx=\"18\" fill=\"var(--p)\"/><rect x=\"33\" y=\"32\" width=\"34\" height=\"36\" rx=\"4\" fill=\"var(--q)\"/><circle cx=\"43\" cy=\"44\" r=\"3.6\" fill=\"var(--t)\"/><circle cx=\"57\" cy=\"44\" r=\"3.6\" fill=\"var(--t)\"/><circle cx=\"43\" cy=\"56\" r=\"3.6\" fill=\"var(--t)\"/><circle cx=\"57\" cy=\"56\" r=\"3.6\" fill=\"var(--t)\"/></g>",
+    "notes": {
+      "problem": "Scanners sort holes by how bad they could be. That says nothing about whether anyone is using them, so half the list looks urgent.",
+      "choice": "Holes used in real attacks go first whatever their score. The rest sort by the chance of an attack in 30 days.",
+      "limit": "It cannot see whether your code ever reaches the weak part of a package.",
+      "stack": "JavaScript, OSV, CISA and FIRST APIs",
+      "measure": "Days from a hole joining the attack list to the fix going live."
+    }
+  },
+  {
+    "id": "four-tries",
+    "name": "Four Tries",
+    "ground": "blue",
+    "fields": [
+      "ai"
+    ],
+    "question": "Will an AI agent get it right again?",
+    "answer": "The best of nine models finished 35% of jobs on all four tries.",
+    "glyph": "<circle cx=\"31\" cy=\"31\" r=\"17\" fill=\"var(--ink)\"/><circle cx=\"69\" cy=\"31\" r=\"17\" fill=\"var(--ink)\"/><circle cx=\"31\" cy=\"69\" r=\"17\" fill=\"var(--ink)\"/><circle cx=\"69\" cy=\"69\" r=\"13.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\"/>",
+    "notes": {
+      "problem": "An agent that is right once in a demo can be wrong the next time a customer asks for the same thing.",
+      "choice": "Jobs come before models. Rankings change every month, but which jobs are safe to hand over does not.",
+      "limit": "Four tries is a small number for one job, and an AI plays the customer.",
+      "stack": "React, TypeScript, Vite, Python",
+      "measure": "Share of launched jobs an agent still gets right on every try a month later."
+    }
+  },
+  {
+    "id": "model-bill",
+    "name": "Model Bill",
+    "ground": "coral",
+    "fields": [
+      "ai",
+      "product"
+    ],
+    "question": "What will this AI feature cost a month?",
+    "answer": "One ordinary job runs $15 or $4,640, depending on the model. Prices are live.",
+    "glyph": "<circle cx=\"38\" cy=\"60\" r=\"30\" fill=\"var(--p)\"/><circle cx=\"70\" cy=\"34\" r=\"22\" fill=\"var(--q)\"/><circle cx=\"78\" cy=\"76\" r=\"11\" fill=\"var(--t)\"/>",
+    "notes": {
+      "problem": "AI prices come per million tokens. A budget comes in dollars a month and requests a day.",
+      "choice": "Models that nothing beats on both price and score get a line. Everything else fades.",
+      "limit": "The score averages many tests. It cannot say how well a model does your job.",
+      "stack": "JavaScript, OpenRouter API",
+      "measure": "Gap between the planned AI bill and the first real one."
+    }
+  },
+  {
+    "id": "spoof-check",
+    "name": "Spoof Check",
+    "ground": "green",
+    "fields": [
+      "dev"
+    ],
+    "question": "Can a stranger send email as your company?",
+    "answer": "Often. 168 of the 647 popular domains I checked let fakes through.",
+    "glyph": "<rect x=\"8\" y=\"24\" width=\"84\" height=\"58\" rx=\"16\" fill=\"var(--p)\"/><path d=\"M24 42 50 60 76 42\" fill=\"none\" stroke=\"var(--q)\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"80\" cy=\"26\" r=\"14\" fill=\"var(--t)\"/>",
+    "notes": {
+      "problem": "Anyone can type your address into the From line. Many companies publish the rule that stops it but never finish the job.",
+      "choice": "It suggests one notch stricter each time. Jumping to the top can block your own invoices.",
+      "limit": "It cannot see lookalike names, such as a zero in place of an O.",
+      "stack": "JavaScript, DNS over HTTPS",
+      "measure": "Domains that move from watching to blocking without losing real mail."
+    }
+  },
+  {
+    "id": "second-look",
+    "name": "Second Look",
+    "ground": "pale",
+    "fields": [
+      "health",
+      "ai"
+    ],
+    "question": "Which recall should a hospital read first?",
+    "answer": "The top 40% of its list holds 85% of the dangerous ones.",
+    "glyph": "<g transform=\"rotate(-38 50 50)\"><path d=\"M50 30H31a20 20 0 0 0 0 40h19Z\" fill=\"#fff\"/><path d=\"M50 30h19a20 20 0 0 1 0 40H50Z\" fill=\"var(--ink)\"/></g>",
+    "notes": {
+      "problem": "The company warns hospitals first. The FDA often rates the danger weeks later, so someone has to choose what to pull before then.",
+      "choice": "The headline is the failure. The page leads with the 107 dangerous recalls the model missed and names them.",
+      "limit": "It is a study of public notices, not a safety tool.",
+      "stack": "React, TypeScript, Python, scikit-learn",
+      "measure": "Hours from a recall notice to a person reading it."
+    }
+  },
+  {
+    "id": "one-maintainer",
+    "name": "One Maintainer",
+    "ground": "blue",
+    "fields": [
+      "dev"
+    ],
+    "question": "How much of your app can only one account publish?",
+    "answer": "26 of the 68 packages that Express installs. One person holds 17.",
+    "glyph": "<rect x=\"8\" y=\"14\" width=\"40\" height=\"24\" rx=\"10\" fill=\"var(--q)\"/><rect x=\"52\" y=\"14\" width=\"40\" height=\"24\" rx=\"10\" fill=\"var(--p)\"/><rect x=\"27\" y=\"42\" width=\"46\" height=\"24\" rx=\"10\" fill=\"var(--q)\"/><circle cx=\"50\" cy=\"82\" r=\"11\" fill=\"var(--t)\"/>",
+    "notes": {
+      "problem": "Installing one package installs dozens more. Many can be published by a single account.",
+      "choice": "You can take an account away and watch what is left with nobody. A count alone does not show that.",
+      "limit": "It counts accounts, not people. Some accounts belong to a team.",
+      "stack": "JavaScript, npm and deps.dev APIs",
+      "measure": "Critical packages with more than one account able to publish."
+    }
+  },
+  {
+    "id": "true-spend",
+    "name": "True Spend",
+    "ground": "coral",
+    "fields": [
+      "money"
+    ],
+    "question": "What did the month really cost?",
+    "answer": "$2,916. The bank says $4,786. The account is invented.",
+    "glyph": "<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\"/><circle cx=\"59\" cy=\"57\" r=\"24\" fill=\"var(--ink)\"/>",
+    "notes": {
+      "problem": "Adding up every withdrawal overstates a month. Transfers and card payments get counted as spending.",
+      "choice": "Unclear money becomes a question, not a guess. Guessing either way would bend the total.",
+      "limit": "The account is invented and written in Plaid's format. It has not met a real bank feed.",
+      "stack": "SQL, SQLite, Python, JavaScript",
+      "measure": "Share of people who say the monthly total matches what they believe they spent."
+    }
+  },
+  {
+    "id": "expiry-date",
+    "name": "Expiry Date",
+    "ground": "pale",
+    "fields": [
+      "dev"
+    ],
+    "question": "Which software is about to lose its security fixes?",
+    "answer": "PHP 8.2 does on December 31, 2026. It checks 490 products.",
+    "glyph": "<rect x=\"12\" y=\"18\" width=\"76\" height=\"68\" rx=\"18\" fill=\"var(--p)\"/><rect x=\"28\" y=\"8\" width=\"10\" height=\"22\" rx=\"5\" fill=\"var(--q)\"/><rect x=\"62\" y=\"8\" width=\"10\" height=\"22\" rx=\"5\" fill=\"var(--q)\"/><rect x=\"27\" y=\"44\" width=\"46\" height=\"9\" rx=\"4.5\" fill=\"var(--q)\"/><circle cx=\"65\" cy=\"68\" r=\"9\" fill=\"var(--t)\"/>",
+    "notes": {
+      "problem": "Software keeps running after its maker stops fixing it, so nothing on screen changes on the day it becomes a risk.",
+      "choice": "Every version shares one timeline with a line for today. Whatever is short on the right is the problem.",
+      "limit": "It cannot tell whether you pay for longer support or how hard the upgrade is.",
+      "stack": "JavaScript, endoflife.date API",
+      "measure": "Versions still in use on the day their support ends."
+    }
+  },
+  {
+    "id": "api-change-brief",
+    "name": "API Change Brief",
+    "ground": "ink",
+    "fields": [
+      "dev",
+      "money"
+    ],
+    "question": "Which API changes matter to this customer?",
+    "answer": "Plaid's API description changed 468 times in a year. This sample customer has 20 to check.",
+    "glyph": "<rect x=\"35\" y=\"10\" width=\"9\" height=\"26\" rx=\"4.5\" fill=\"var(--q)\"/><rect x=\"56\" y=\"10\" width=\"9\" height=\"26\" rx=\"4.5\" fill=\"var(--q)\"/><path d=\"M24 40a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v8a26 26 0 0 1-52 0Z\" fill=\"var(--p)\"/><path d=\"M50 74v5c0 8 8 10 14 10h16\" fill=\"none\" stroke=\"var(--p)\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "notes": {
+      "problem": "Release notes are written for everyone. The one line that breaks a customer is easy to miss.",
+      "choice": "It starts from the endpoints one customer uses and writes only what they need to hear.",
+      "limit": "It compares descriptions, not behavior. A new default would slip through.",
+      "stack": "JavaScript, Node, OpenAPI",
+      "measure": "Customer integrations that fail after a release because of a change they were not told about."
+    }
+  },
+  {
+    "id": "agent-leak-check",
+    "name": "Agent Leak Check",
+    "ground": "blue",
+    "fields": [
+      "ai",
+      "dev"
+    ],
+    "question": "How could an AI agent leak private data?",
+    "answer": "49,445 ways in one setup. Approving 29 of 120 tools by hand closes them all.",
+    "glyph": "<path d=\"M50 8C62 26 80 42 80 60a30 30 0 0 1-60 0C20 42 38 26 50 8Z\" fill=\"var(--p)\"/><path d=\"M36 60a14 14 0 0 0 14 14\" fill=\"none\" stroke=\"var(--q)\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "notes": {
+      "problem": "Each tool an agent connects to looks safe alone. Three together can carry private data out.",
+      "choice": "It finds the smallest set of tools a person must approve to close every path.",
+      "limit": "It judges what tools could do, not what an agent will do.",
+      "stack": "JavaScript, Node, Model Context Protocol",
+      "measure": "Agents that go live with no open path."
+    }
+  },
+  {
+    "id": "cache-break",
+    "name": "Cache Break",
+    "ground": "coral",
+    "fields": [
+      "ai",
+      "dev"
+    ],
+    "question": "Why does this chat cost so much?",
+    "answer": "A clock at the top of the prompt made it nine times dearer to read. The log is invented.",
+    "glyph": "<rect x=\"10\" y=\"12\" width=\"36\" height=\"16\" rx=\"8\" fill=\"var(--p)\"/><rect x=\"54\" y=\"26\" width=\"36\" height=\"16\" rx=\"8\" fill=\"var(--p)\"/><rect x=\"10\" y=\"32\" width=\"36\" height=\"16\" rx=\"8\" fill=\"var(--q)\"/><rect x=\"54\" y=\"46\" width=\"36\" height=\"16\" rx=\"8\" fill=\"var(--q)\"/><rect x=\"10\" y=\"52\" width=\"36\" height=\"16\" rx=\"8\" fill=\"var(--p)\"/><rect x=\"54\" y=\"66\" width=\"36\" height=\"16\" rx=\"8\" fill=\"var(--p)\"/><circle cx=\"18\" cy=\"81\" r=\"7\" fill=\"var(--t)\"/>",
+    "notes": {
+      "problem": "Providers charge far less for text they have seen before. One changed character near the top ends the saving.",
+      "choice": "It replays the whole log with each repair in place, so the saving is worked out and not assumed.",
+      "limit": "Token counts are estimates unless the log includes usage.",
+      "stack": "JavaScript, Node",
+      "measure": "Input cost per conversation."
+    }
+  },
+  {
+    "id": "ce-credit-tracker",
+    "name": "CE Credit Tracker",
+    "ground": "pale",
+    "fields": [
+      "health"
+    ],
+    "question": "Who is one course short of a license renewal?",
+    "answer": "It names the course in time to book it. The clinicians are synthetic.",
+    "glyph": "<g fill=\"none\" stroke-width=\"21\" transform=\"rotate(-90 50 50)\"><circle cx=\"50\" cy=\"50\" r=\"28\" stroke=\"#fff\" pathLength=\"12\" stroke-dasharray=\".8 .2\"/><circle cx=\"50\" cy=\"50\" r=\"28\" stroke=\"var(--a)\" pathLength=\"12\" stroke-dasharray=\".8 .2 .8 .2 .8 .2 .8 .2 .8 .2 .8 .2 .8 5.2\"/></g>",
+    "notes": {
+      "problem": "Counting hours is the easy part. A physician can log 50 hours against 48 and still miss a required course.",
+      "choice": "Four licenses are done carefully instead of fifty done loosely. A wrong rule is worse than a missing one.",
+      "limit": "Rules it does not support are shown on screen, and someone still has to check them.",
+      "stack": "JavaScript, FHIR, Python",
+      "measure": "Share of clinicians who meet every requirement 30 days before renewal."
+    }
+  },
+  {
+    "id": "dispute-drag",
+    "name": "Dispute Drag",
+    "ground": "green",
+    "fields": [
+      "money"
+    ],
+    "question": "Who pushes a payment company over Visa's limit?",
+    "answer": "None of 36 does it alone. Together they do. Fix 4 and it drops back under. The merchants are invented.",
+    "glyph": "<rect x=\"24\" y=\"26\" width=\"24\" height=\"18\" rx=\"6\" fill=\"var(--q)\"/><rect x=\"52\" y=\"26\" width=\"24\" height=\"18\" rx=\"6\" fill=\"var(--q)\"/><rect x=\"38\" y=\"8\" width=\"24\" height=\"14\" rx=\"6\" fill=\"var(--t)\"/><path d=\"M10 54a4 4 0 0 1 4-5h72a4 4 0 0 1 4 5c-4 18-16 28-32 28H42C26 82 14 72 10 54Z\" fill=\"var(--p)\"/><path d=\"M12 92h76\" fill=\"none\" stroke=\"var(--q)\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "notes": {
+      "problem": "Visa holds a payment company to a tighter limit than each merchant behind it. Nobody breaks the rule alone.",
+      "choice": "Drag adds up across merchants, so the shortest list to fix can be found exactly.",
+      "limit": "The effect of each fix is an assumption you set.",
+      "stack": "JavaScript, Node",
+      "measure": "Months the portfolio stays under 0.5 percent."
+    }
+  },
+  {
+    "id": "import-check",
+    "name": "Import Check",
+    "ground": "blue",
+    "fields": [
+      "product"
+    ],
+    "question": "How much of this customer file can load today?",
+    "answer": "137 of 243 sample rows. One answer from the customer frees 78 more.",
+    "glyph": "<rect x=\"12\" y=\"14\" width=\"76\" height=\"20\" rx=\"10\" fill=\"var(--p)\"/><circle cx=\"22\" cy=\"24\" r=\"5.5\" fill=\"var(--q)\"/><rect x=\"12\" y=\"40\" width=\"76\" height=\"20\" rx=\"10\" fill=\"var(--p)\"/><circle cx=\"22\" cy=\"50\" r=\"5.5\" fill=\"var(--q)\"/><rect x=\"12\" y=\"66\" width=\"76\" height=\"20\" rx=\"10\" fill=\"var(--q)\"/><circle cx=\"22\" cy=\"76\" r=\"5.5\" fill=\"var(--t)\"/>",
+    "notes": {
+      "problem": "Customer data arrives with mixed dates and shortened codes. A script guesses and loads the wrong thing quietly.",
+      "choice": "A blocked row beats a wrong row. A missing record gets noticed and a wrong date does not.",
+      "limit": "It reads CSV files and matches column names in English only.",
+      "stack": "JavaScript, Node",
+      "measure": "Days from receiving a customer's file to having it loaded."
+    }
+  },
+  {
+    "id": "credit-due",
+    "name": "Credit Due",
+    "ground": "coral",
+    "fields": [
+      "dev",
+      "money"
+    ],
+    "question": "Does a software vendor owe you money?",
+    "answer": "GitHub Pull Requests was down 217 minutes in three months. The terms allow 132.",
+    "glyph": "<path d=\"M22 18a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v72l-9-8-9 8-10-8-10 8-9-8-9 8Z\" fill=\"var(--q)\"/><rect x=\"33\" y=\"24\" width=\"34\" height=\"8\" rx=\"4\" fill=\"var(--p)\"/><rect x=\"33\" y=\"39\" width=\"22\" height=\"8\" rx=\"4\" fill=\"var(--p)\"/><circle cx=\"61\" cy=\"62\" r=\"10\" fill=\"var(--t)\"/>",
+    "notes": {
+      "problem": "Vendors owe credits for downtime, but the customer has to notice, add the minutes and ask before a deadline.",
+      "choice": "The page ends in a claim ready to send, with every incident listed as proof.",
+      "limit": "These are published terms. Your contract may differ, and it wins.",
+      "stack": "JavaScript, status page APIs",
+      "measure": "Credits received, as a share of credits that were due."
+    }
+  },
+  {
+    "id": "ranking-stress-test",
+    "name": "Ranking Stress Test",
+    "ground": "ink",
+    "fields": [
+      "product"
+    ],
+    "question": "Does the roadmap survive a bad estimate?",
+    "answer": "In the sample, first place holds in 43% of runs.",
+    "glyph": "<rect x=\"11\" y=\"46\" width=\"24\" height=\"42\" rx=\"10\" fill=\"var(--q)\"/><rect x=\"38\" y=\"22\" width=\"24\" height=\"66\" rx=\"10\" fill=\"var(--p)\"/><rect x=\"65\" y=\"58\" width=\"24\" height=\"30\" rx=\"10\" fill=\"var(--t)\"/>",
+    "notes": {
+      "problem": "A ranked roadmap looks exact. The numbers under it are guesses.",
+      "choice": "It names the one estimate worth checking. A combined risk score would only add another mystery number.",
+      "limit": "It tests the ranking. It cannot say whether the ideas are good.",
+      "stack": "JavaScript, Web Workers",
+      "measure": "How often a team checks a different estimate after seeing the result."
+    }
+  },
+  {
+    "id": "complaint-signals",
+    "name": "Complaint Signals",
+    "ground": "pale",
+    "fields": [
+      "money"
+    ],
+    "question": "Is it one company or everyone?",
+    "answer": "Stuck mobile wallet complaints rose 52% in a year. Leave one company out and the rise is 2%.",
+    "glyph": "<path d=\"M28 14h44a18 18 0 0 1 18 18v22a18 18 0 0 1-18 18H50L32 88V72h-4a18 18 0 0 1-18-18V32a18 18 0 0 1 18-18Z\" fill=\"var(--p)\"/><rect x=\"27\" y=\"44\" width=\"10\" height=\"14\" rx=\"5\" fill=\"var(--q)\"/><rect x=\"45\" y=\"37\" width=\"10\" height=\"21\" rx=\"5\" fill=\"var(--q)\"/><rect x=\"63\" y=\"26\" width=\"10\" height=\"32\" rx=\"5\" fill=\"var(--t)\"/>",
+    "notes": {
+      "problem": "A rising complaint chart cannot say whether customers everywhere have a problem or one company had a bad season.",
+      "choice": "It does not rank companies. Larger ones get more complaints, and the file has no customer counts to correct for that.",
+      "limit": "Complaints are what people chose to report, not a sample of customers.",
+      "stack": "SQL, DuckDB, JavaScript",
+      "measure": "Share of roadmap items based on complaints that still hold up a quarter later."
+    }
+  },
+  {
+    "id": "answer-grader-check",
+    "name": "Answer Grader Check",
+    "ground": "blue",
+    "fields": [
+      "ai"
+    ],
+    "question": "Who checks the machine that grades your AI?",
+    "answer": "One grader passed 15 of 18 answers with a wrong fact.",
+    "glyph": "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"var(--q)\"/><path d=\"M31 52 45 66 70 36\" fill=\"none\" stroke=\"var(--p)\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "notes": {
+      "problem": "Teams let one AI grade another, then use the score to decide what ships.",
+      "choice": "The guide describes a museum that does not exist, so no model could know the answers already.",
+      "limit": "I labeled the real answers with an AI assistant. A second person has not checked them.",
+      "stack": "JavaScript, Python, language models",
+      "measure": "Wrong answers that reach users, found by reviewing a random sample each week."
+    }
+  },
+  {
+    "id": "deal-toy",
+    "name": "Deal Toy",
+    "ground": "coral",
+    "fields": [
+      "money"
+    ],
+    "question": "What would break this buyout?",
+    "answer": "It finds the drop in sales that breaks the loans. The companies are invented.",
+    "glyph": "<rect x=\"26\" y=\"14\" width=\"48\" height=\"20\" rx=\"10\" fill=\"var(--t)\"/><rect x=\"18\" y=\"40\" width=\"64\" height=\"20\" rx=\"10\" fill=\"var(--q)\"/><rect x=\"10\" y=\"66\" width=\"80\" height=\"20\" rx=\"10\" fill=\"var(--p)\"/>",
+    "notes": {
+      "problem": "A buyout model ends in one number. It hides where the gain comes from and what would break it.",
+      "choice": "Buying small rivals gets its own line. That gain is not growth, so it is not counted as growth.",
+      "limit": "The companies are invented, and interest is simplified to the start of each year.",
+      "stack": "React, TypeScript, Three.js, Zod",
+      "measure": "Share of committee questions answered in the meeting instead of after it."
+    }
+  },
+  {
+    "id": "site-tradeoffs",
+    "name": "Site Trade-offs",
+    "ground": "green",
+    "fields": [
+      "place"
+    ],
+    "question": "What does each plan for this land give up?",
+    "answer": "Four plans trade homes, wildlife, flooding and price. The site is invented.",
+    "glyph": "<g transform=\"rotate(45 50 50)\"><rect x=\"21\" y=\"21\" width=\"28\" height=\"28\" rx=\"9\" fill=\"var(--p)\"/><rect x=\"52\" y=\"21\" width=\"28\" height=\"28\" rx=\"9\" fill=\"var(--q)\"/><rect x=\"21\" y=\"52\" width=\"28\" height=\"28\" rx=\"9\" fill=\"var(--q)\"/><rect x=\"52\" y=\"52\" width=\"28\" height=\"28\" rx=\"9\" fill=\"var(--p)\"/></g><circle cx=\"50\" cy=\"28\" r=\"6\" fill=\"var(--t)\"/>",
+    "notes": {
+      "problem": "Software can draw a thousand plans for a site. One best plan hides the choice someone made for you.",
+      "choice": "Every plan names what it gives up, so the person choosing accepts a loss on purpose.",
+      "limit": "Real sites need soil tests, a survey and local rules.",
+      "stack": "JavaScript, Web Workers",
+      "measure": "Share of people who can explain the loss they accepted."
+    }
+  },
+  {
+    "id": "recall-match",
+    "name": "Recall Match",
+    "ground": "blue",
+    "fields": [
+      "health"
+    ],
+    "question": "Which boxes on this shelf are recalled?",
+    "answer": "It checks stock against real FDA recalls and admits when it cannot tell. The hospital is invented.",
+    "glyph": "<g transform=\"rotate(38 50 50)\"><path d=\"M34 16 46 7a7 7 0 0 1 8 0l12 9a9 9 0 0 1 4 8v58a11 11 0 0 1-11 11H41a11 11 0 0 1-11-11V24a9 9 0 0 1 4-8Z\" fill=\"var(--p)\"/><circle cx=\"50\" cy=\"25\" r=\"6\" fill=\"var(--c)\"/><rect x=\"39\" y=\"46\" width=\"22\" height=\"8\" rx=\"4\" fill=\"var(--q)\"/><rect x=\"39\" y=\"61\" width=\"22\" height=\"8\" rx=\"4\" fill=\"var(--t)\"/></g>",
+    "notes": {
+      "problem": "A recall arrives as a long paragraph of lot numbers. The stock sits in five different rooms.",
+      "choice": "It says when it cannot tell. A box marked clear by mistake is the worst result.",
+      "limit": "It matches product numbers, so a recall that gives only a description will not be found.",
+      "stack": "JavaScript, openFDA API",
+      "measure": "Hours from a recall to the last affected box leaving the shelf."
+    }
+  },
+  {
+    "id": "directory-grade",
+    "name": "Directory Grade",
+    "ground": "pale",
+    "fields": [
+      "health"
+    ],
+    "question": "Can a wrong doctor directory still get an A?",
+    "answer": "Yes. A proposed Medicare formula allows it with one doctor in four out of network.",
+    "glyph": "<path d=\"M22 84 50 16 78 84\" fill=\"none\" stroke=\"var(--p)\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M38 63h24\" fill=\"none\" stroke=\"var(--t)\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "notes": {
+      "problem": "Medicare plans to grade doctor directories. A good grade can cover for doctors who are not in the network.",
+      "choice": "It shows 100 listings beside the grade, so the gap between the two is visible.",
+      "limit": "The rule is a proposal. Weights and methods may change.",
+      "stack": "SQL, JavaScript",
+      "measure": "Share of members who reach a listed doctor on the first call."
+    }
+  },
+  {
+    "id": "still-signed",
+    "name": "Still Signed",
+    "ground": "ink",
+    "fields": [
+      "art"
+    ],
+    "question": "Where did this picture lose its maker's name?",
+    "answer": "It follows a signed picture through three copies and finds the step that dropped the record.",
+    "glyph": "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"var(--q)\"/><path d=\"M24 62c10-30 22-36 24-26s-14 34-4 28 12-20 17-18-4 16 3 16 8-4 12-8\" fill=\"none\" stroke=\"var(--p)\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "notes": {
+      "problem": "A signed record says who made a picture. A resize or an upload can remove it without warning.",
+      "choice": "It follows one picture through every copy and names the step that dropped the record.",
+      "limit": "Anyone can sign a file. An intact signature does not make its claims true.",
+      "stack": "JavaScript, C2PA, Web Crypto",
+      "measure": "Share of published pictures that still carry their record."
+    }
+  },
+  {
+    "id": "first-glance",
+    "name": "First Glance",
+    "ground": "coral",
+    "fields": [
+      "ai",
+      "art"
+    ],
+    "question": "Will anyone see this button?",
+    "answer": "Its top spot drew real eyes on 85% of 108 new designs.",
+    "glyph": "<path d=\"M8 50C22 26 36 20 50 20s28 6 42 30C78 74 64 80 50 80S22 74 8 50Z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\"/><g class=\"pupil\"><circle cx=\"50\" cy=\"50\" r=\"19\" fill=\"var(--ink)\"/><circle cx=\"50\" cy=\"50\" r=\"8\" fill=\"var(--c)\"/></g>",
+    "notes": {
+      "problem": "A designer hopes people see the button. Finding out takes a study or weeks of live data.",
+      "choice": "It blurs what people miss. A heat map shows data about looking, and this shows what looking is like.",
+      "limit": "People in the study were browsing freely. Someone hunting for a price looks differently.",
+      "stack": "React, TypeScript, PyTorch, ONNX",
+      "measure": "How often a design changes before launch because of what the page showed."
+    }
+  },
+  {
+    "id": "product-toolkit",
+    "name": "Product Toolkit",
+    "ground": "green",
+    "fields": [
+      "product"
+    ],
+    "question": "What should you know before the meeting?",
+    "answer": "Five calculators for everyday product decisions.",
+    "glyph": "<rect x=\"13\" y=\"13\" width=\"74\" height=\"74\" rx=\"22\" fill=\"var(--p)\"/><circle cx=\"33\" cy=\"33\" r=\"8\" fill=\"var(--q)\"/><circle cx=\"67\" cy=\"33\" r=\"8\" fill=\"var(--q)\"/><circle cx=\"50\" cy=\"50\" r=\"8\" fill=\"var(--t)\"/><circle cx=\"33\" cy=\"67\" r=\"8\" fill=\"var(--q)\"/><circle cx=\"67\" cy=\"67\" r=\"8\" fill=\"var(--q)\"/>",
+    "notes": {
+      "problem": "Five questions come up in every product meeting, and the math usually waits until after it.",
+      "choice": "One question per page, with the answer as the headline. A dashboard would make people hunt.",
+      "limit": "Each method has a condition that breaks it. The page prints it under the chart.",
+      "stack": "JavaScript, Canvas",
+      "measure": "Share of tests that have a length chosen before they start."
+    },
+    "tools": [
+      {
+        "name": "Test length",
+        "href": "studies/test-length.html"
+      },
+      {
+        "name": "Ship date",
+        "href": "studies/ship-date.html"
+      },
+      {
+        "name": "Price change",
+        "href": "studies/price-change.html"
+      },
+      {
+        "name": "Retention",
+        "href": "studies/retention-mix.html"
+      },
+      {
+        "name": "Support staffing",
+        "href": "studies/support-staffing.html"
+      }
+    ]
+  },
+  {
+    "id": "carbon-bill",
+    "name": "Carbon Bill",
+    "ground": "blue",
+    "fields": [
+      "place"
+    ],
+    "question": "What will a building owe for its carbon from 2030?",
+    "answer": "At last year's energy use, 64% of 24,206 large New York buildings would be over the limit.",
+    "glyph": "<rect x=\"20\" y=\"10\" width=\"60\" height=\"80\" rx=\"14\" fill=\"var(--p)\"/><circle cx=\"34\" cy=\"26\" r=\"6.5\" fill=\"var(--t)\"/><circle cx=\"50\" cy=\"26\" r=\"6.5\" fill=\"var(--t)\"/><circle cx=\"66\" cy=\"26\" r=\"6.5\" fill=\"var(--t)\"/><circle cx=\"34\" cy=\"44\" r=\"6.5\" fill=\"var(--t)\"/><circle cx=\"50\" cy=\"44\" r=\"6.5\" fill=\"var(--q)\"/><circle cx=\"66\" cy=\"44\" r=\"6.5\" fill=\"var(--q)\"/><circle cx=\"34\" cy=\"62\" r=\"6.5\" fill=\"var(--q)\"/><circle cx=\"50\" cy=\"62\" r=\"6.5\" fill=\"var(--q)\"/><circle cx=\"66\" cy=\"62\" r=\"6.5\" fill=\"var(--q)\"/><rect x=\"43\" y=\"74\" width=\"14\" height=\"16\" rx=\"5\" fill=\"var(--q)\"/>",
+    "notes": {
+      "problem": "New York fines large buildings for carbon. An owner can read the whole law and still not know the number.",
+      "choice": "The fine is the headline. Tons mean little to a board, and dollars go straight into a budget.",
+      "limit": "Owners report their own energy use, and the city has not checked every report.",
+      "stack": "React, TypeScript, Python, NYC Open Data",
+      "measure": "Owners who act before 2030 instead of after the first fine."
+    }
+  },
+  {
+    "id": "shady-side",
+    "name": "Shady Side",
+    "ground": "pale",
+    "fields": [
+      "place"
+    ],
+    "question": "Which side of the street is in the shade?",
+    "answer": "Half the sun on 5 pm walks in July: 4 minutes, down from 8.",
+    "glyph": "<g class=\"sun\"><circle cx=\"50\" cy=\"50\" r=\"36\" fill=\"#fff\"/><path d=\"M50 14a36 36 0 0 1 0 72Z\" fill=\"var(--ink)\"/></g>",
+    "notes": {
+      "problem": "One sidewalk bakes while the other stays cool. Walking maps treat them as the same street.",
+      "choice": "It models each sidewalk instead of each street, because the shade is only on one side.",
+      "limit": "I have not checked the shadows on foot. Awnings and scaffolding are missing.",
+      "stack": "React, TypeScript, Python, NYC Open Data",
+      "measure": "Minutes in the sun per walk, checked on foot."
+    }
+  },
+  {
+    "id": "trial-readability",
+    "name": "Trial Readability",
+    "ground": "coral",
+    "fields": [
+      "health"
+    ],
+    "question": "Can a patient read this trial summary?",
+    "answer": "Rarely. 38 of 2,455 New York trials read at eighth-grade level or easier.",
+    "glyph": "<path d=\"M47 28C38 20 24 18 14 20a5 5 0 0 0-4 5v45a5 5 0 0 0 5 5c12-1 24 1 32 8Z\" fill=\"var(--p)\"/><path d=\"M53 28c9-8 23-10 33-8a5 5 0 0 1 4 5v45a5 5 0 0 1-5 5c-12-1-24 1-32 8Z\" fill=\"var(--q)\"/><path d=\"M63 42 78 39M63 56 78 53\" fill=\"none\" stroke=\"var(--p)\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "notes": {
+      "problem": "Trial summaries are written for patients, but few patients can read them easily.",
+      "choice": "Each sentence shows its own grade, so an editor knows which line to fix first.",
+      "limit": "The formula measures sentence and word length. It cannot tell whether a passage is correct.",
+      "stack": "JavaScript, ClinicalTrials.gov API",
+      "measure": "Share of new summaries that read at eighth-grade level or easier."
+    }
+  },
+  {
+    "id": "reading-order",
+    "name": "Reading Order",
+    "ground": "blue",
+    "fields": [
+      "product"
+    ],
+    "question": "Which PDFs should a town fix first?",
+    "answer": "Nine of 26: about 9 hours of work, not 74. The town is invented.",
+    "glyph": "<path d=\"M24 18a10 10 0 0 1 10-10h24l22 22v52a10 10 0 0 1-10 10H34a10 10 0 0 1-10-10Z\" fill=\"var(--p)\"/><path d=\"M58 8 80 30H66a8 8 0 0 1-8-8Z\" fill=\"var(--t)\"/><rect x=\"36\" y=\"44\" width=\"32\" height=\"7\" rx=\"3.5\" fill=\"var(--q)\"/><rect x=\"36\" y=\"58\" width=\"32\" height=\"7\" rx=\"3.5\" fill=\"var(--q)\"/><rect x=\"36\" y=\"72\" width=\"18\" height=\"7\" rx=\"3.5\" fill=\"var(--q)\"/>",
+    "notes": {
+      "problem": "Public PDFs must be accessible by a legal deadline. Most towns have too many to fix in order.",
+      "choice": "It sorts by who needs the file, then by the work it takes. Some files can be retired or excused.",
+      "limit": "A machine can find a missing description. It cannot tell whether a description is any good.",
+      "stack": "JavaScript, Node, PDF",
+      "measure": "Share of service documents a screen reader user can complete."
+    }
+  },
+  {
+    "id": "already-there",
+    "name": "Already There",
+    "ground": "pale",
+    "fields": [
+      "art"
+    ],
+    "question": "Was that scratch already there?",
+    "answer": "It compares two photos and marks what is new. In tests it caught 93%.",
+    "glyph": "<rect x=\"12\" y=\"12\" width=\"54\" height=\"54\" rx=\"16\" fill=\"var(--q)\"/><rect x=\"34\" y=\"34\" width=\"54\" height=\"54\" rx=\"16\" fill=\"var(--p)\"/><path d=\"M50 70 70 52\" fill=\"none\" stroke=\"var(--t)\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "notes": {
+      "problem": "Rental companies bill for damage a camera finds. The customer has two photos and no way to compare them.",
+      "choice": "It shows both close-ups and calls nothing damage until a person says so.",
+      "limit": "It was tested on museum photos, not real cars or apartments.",
+      "stack": "React, TypeScript, computer vision",
+      "measure": "Disputed charges settled without a second inspection."
+    }
+  }
+]

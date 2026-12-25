@@ -1,0 +1,10 @@
+---
+import { FIELDS, type Project } from '../lib/project';
+
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+---
+<div class="pick" role="group" aria-label="Show projects by field" hidden>
+  <button type="button" data-f="" aria-pressed="true">All <span>{projects.length}</span></button>
+  {Object.entries(FIELDS).map(([key, name]) => <button type="button" data-f={key} aria-pressed="false">{name} <span>{projects.filter((p) => (p.fields as string[]).includes(key)).length}</span></button>)}
+</div>

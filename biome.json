@@ -1,0 +1,7 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "files": { "includes": ["**", "!public", "!dist", "!.astro", "!src/styles/tokens.css", "!src/lib/tokens.json", "!src/content/projects.json"] },
+  "formatter": { "enabled": false },
+  "linter": { "rules": { "style": { "noDescendingSpecificity": "off" }, "complexity": { "noImportantStyles": "off" } } },
+  "overrides": [{ "includes": ["**/*.astro"], "linter": { "rules": { "correctness": { "noUnusedImports": "off", "noUnusedVariables": "off" } } } }]
+}

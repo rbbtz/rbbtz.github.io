@@ -1,0 +1,53 @@
+:host { all: initial; --ink: #253122; --green: #437742; --coral: #f48067; --blue: #a5c8d1; --pale: #f5ecc2; --spring: linear(0, .32 8%, .78 18%, 1.05 28%, 1.09 34%, 1.03 48%, .99 62%, 1); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+dialog { font: 430 17px/1.45 "Portfolio Sans", "Google Sans Flex", system-ui, sans-serif; color: var(--ink); background: none; border: 0; width: min(100% - 24px, 720px); max-width: none; max-height: none; margin: auto; overflow: visible; }
+dialog::backdrop { background: #253122b3; }
+dialog.search { margin-top: min(12vh, 110px); }
+.sheet { position: relative; background: #fff; border-radius: 36px; overflow: clip; max-height: min(80dvh, 760px); display: flex; flex-direction: column; }
+dialog[open] .sheet { animation: rise .45s var(--spring); }
+@keyframes rise { from { translate: 0 30px; scale: .96; } }
+.close { position: absolute; z-index: 1; top: 16px; right: 16px; font: inherit; font-weight: 600; color: inherit; background: #fff; border: 2px solid var(--ink); border-radius: 99px; padding: 7px 16px; cursor: pointer; }
+.close:hover { background: var(--ink); color: #fff; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.fail { padding: 30px 130px 34px 28px; }
+.search [cmdk-root], [cmdk-root] { display: flex; flex-direction: column; min-height: 0; outline: none; }
+[cmdk-input] { font: inherit; font-size: 24px; font-weight: 560; letter-spacing: -.02em; color: inherit; border: 0; outline: none; background: none; width: 100%; padding: 19px 120px 19px 28px; border-bottom: 2px solid var(--ink); }
+[cmdk-input]::placeholder { color: #55604f; opacity: 1; }
+[cmdk-list] { overflow-y: auto; overscroll-behavior: contain; padding: 8px 12px 14px; min-height: 0; scroll-padding-block: 40px 14px; }
+[cmdk-group-heading] { font-weight: 640; padding: 14px 16px 6px; }
+[cmdk-item] { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 8px 16px; border-radius: 20px; cursor: pointer; }
+[cmdk-item][data-selected="true"] { background: var(--pale); }
+[cmdk-item] b { display: block; font-weight: 600; line-height: 1.2; }
+[cmdk-item] small { font-size: 15px; }
+[cmdk-empty] { padding: 26px 16px; }
+.shape { flex: none; display: grid; place-items: center; width: 44px; aspect-ratio: 1; border-radius: 50%; background: var(--c); --p: var(--ink); --q: #fff; --t: var(--coral); }
+.shape svg { width: 62%; }
+.on-blue { --c: var(--blue); } .on-pale { --c: var(--pale); } .on-coral { --c: var(--coral); --t: var(--pale); }
+.on-ink { --c: var(--ink); --on: #fff; --p: #fff; --q: var(--coral); --t: var(--blue); }
+.on-green { --c: var(--green); --on: #fff; --p: #fff; --q: var(--ink); --t: var(--coral); }
+.keys { display: flex; gap: 20px; padding: 12px 28px; border-top: 1px solid #c9cfc4; font-size: 15px; }
+@media (hover: none) { .keys { display: none; } }
+.notes { overflow-y: auto; }
+.notes header { background: var(--c); color: var(--on, var(--ink)); padding: 26px 28px 28px; display: grid; grid-template-columns: auto 1fr; gap: 0 14px; align-items: center; }
+.notes header .shape { width: 62px; }
+.notes header .shape svg { width: 100%; }
+.notes header p { font-weight: 620; padding-right: 100px; }
+.notes h2 { grid-column: 1 / -1; font-size: clamp(30px, 5.4vw, 50px); line-height: 1; letter-spacing: -.04em; font-weight: 660; margin-top: 26px; text-wrap: balance; }
+.notes dl { padding: 8px 28px 0; }
+.notes dl div { display: grid; grid-template-columns: 170px 1fr; gap: 4px 24px; padding: 15px 0; border-bottom: 1px solid #c9cfc4; }
+.notes dl div:last-child { border: 0; }
+.notes dt { font-weight: 640; }
+.notes dd { text-wrap: pretty; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 28px 28px; }
+.acts a { font-weight: 600; color: inherit; text-decoration: none; border: 2px solid var(--ink); border-radius: 99px; padding: 10px 22px; }
+.acts a:first-child { background: var(--ink); color: #fff; }
+.acts a:hover { border-radius: 14px; }
+@media (max-width: 600px) {
+  dialog { margin-bottom: 12px; }
+  dialog.search { margin-top: 12px; margin-bottom: auto; }
+  .sheet { border-radius: 28px; max-height: 86dvh; }
+  .notes dl div { grid-template-columns: 1fr; }
+  [cmdk-input] { font-size: 20px; padding-left: 20px; }
+  .notes header, .notes dl, .acts { padding-inline: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { dialog[open] .sheet { animation: none; } }

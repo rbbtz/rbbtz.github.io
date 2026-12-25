@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import Shape from '../components/Shape.astro';
+import order from '../content/projects.json';
+import Base from '../layouts/Base.astro';
+import { contrast, use } from '../lib/contrast';
+import { GROUNDS, urlOf } from '../lib/project';
+import tokens from '../lib/tokens.json';
+import '../styles/system.css';
+
+const projects = new Map((await getCollection('projects')).map((e) => [e.data.id, e.data]));
+const colors = Object.entries(tokens.color);
+const JOB: Record<string, string> = { ink: 'Text, and the dark ground', green: 'Ground for white text', coral: 'What to look at first', blue: 'A calm ground', pale: 'A warm ground', white: 'Paper' };
+const WORDS = { text: 'Any text', large: 'Large text', shape: 'Shapes only' };
+const count = (g: string) => order.filter((p) => p.ground === g).length;
+const PARTS = [
+  ['Astro and TypeScript', 'Build this home page as plain HTML. Each project is a checked record, and the build stops if a field is missing.'],
+  ['Style Dictionary', 'Turns one token file, in the Design Tokens 2025.10 format, into the CSS on this page.'],
+  ['A web component', 'Puts the same dock on every project. It loads in 3 KB and no page can restyle it by accident.'],
+  ['React and cmdk', 'Run the search box and the notes. They load only when someone asks for them.'],
+  ['View transitions', 'Open a project out of the shape you picked, and fold it back when you return.'],
+  ['A service worker', 'Keeps all thirty projects working without internet.'],
+  ['Playwright, axe and Vitest', 'Check every change for errors, contrast and sideways scrolling before it goes live.'],
+];
+---
+<Base title="Design system | Rob Betz" description="The five colors, one typeface and three shapes behind thirty projects by Rob Betz." path="/system/">
+  <main class="system">
+    <header class="top">
+      <p class="bar"><a href="/">Rob Betz</a><button type="button" data-search hidden>Search <kbd></kbd></button></p>
+      <h1>One system, thirty projects.</h1>
+      <p class="lede">Each project draws its own problem. They share these colors, this type and these shapes, so moving between them feels like staying in one place.</p>
+    </header>
+
+    <section aria-labelledby="color">
+      <h2 id="color">Five colors</h2>
+      <p class="say">They come from A Dictionary of Color Combinations, which Sanzo Wada began in the 1930s. Every project opens on one of them.</p>
+      <ul class="swatches">
+        {GROUNDS.map((g) => <li class={`swatch on-${g}`} style={`flex-grow:${count(g)}`}><b>{g[0].toUpperCase() + g.slice(1)}</b><span>{JOB[g]}</span><span>{(tokens.color as Record<string, string>)[g]}</span><span>{count(g)} projects</span></li>)}
+      </ul>
+      <h3>Which pairs can carry words</h3>
+      <p class="say">The build works out the contrast for every pair. Text needs 4.5 to 1.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Contrast of every color pair">
+        <table>
+          <thead><tr><th scope="col">Ground</th>{colors.map(([n]) => <th scope="col">{n[0].toUpperCase() + n.slice(1)}</th>)}</tr></thead>
+          <tbody>{colors.map(([g, bg]) => <tr><th scope="row">{g[0].toUpperCase() + g.slice(1)}</th>{colors.map(([n, fg]) => { const r = contrast(fg, bg), u = use(r); return <td>{n === g ? null : <span class={`pair ${u}`}><i style={`background:${bg};color:${fg}`} aria-hidden="true">{u === 'shape' ? <span class="dot" /> : 'Aa'}</i>{(Math.floor(r * 10) / 10).toFixed(1)}<small>{WORDS[u]}</small></span>}</td>; })}</tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="type" class="type">
+      <h2 id="type">One typeface that stretches</h2>
+      <p class="say">Google Sans Flex changes width without changing letters. A narrow line and a wide one can fill the same space.</p>
+      <p class="sample" id="sample" contenteditable="plaintext-only" role="textbox" aria-label="Sample text you can change" spellcheck="false">Fill the space</p>
+      <div class="dials">
+        <label>Width <output id="w-say">100</output><input type="range" id="w" min="25" max="151" value="100" /></label>
+        <label>Weight <output id="g-say">720</output><input type="range" id="g" min="400" max="760" value="720" /></label>
+      </div>
+    </section>
+
+    <section aria-labelledby="shape">
+      <h2 id="shape">Three shapes</h2>
+      <p class="say">A circle, a soft rectangle and a round line draw every symbol. Each one pictures its problem.</p>
+      <ul class="symbols">{order.map((o) => { const p = projects.get(o.id); return p && <li><a href={urlOf(p.id)} class={`swatch on-${p.ground}`}><Shape glyph={p.glyph} /><span>{p.name}</span></a></li>; })}</ul>
+    </section>
+
+    <section aria-labelledby="parts" class="parts">
+      <h2 id="parts">How it is built</h2>
+      <dl>{PARTS.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+      <p class="acts"><a href="https://github.com/rbbtz/rbbtz.github.io">See the code</a><a href="/tokens.json" download>Download the tokens</a></p>
+    </section>
+
+    <section aria-labelledby="rules" class="rules">
+      <h2 id="rules">Rules I hold to</h2>
+      <ul>
+        <li>The headline is the answer. A visitor should not have to read a chart to get it.</li>
+        <li>Every page says what it cannot tell you.</li>
+        <li>Every color pair passes a contrast check before it goes live.</li>
+        <li>Invented data is always called invented.</li>
+        <li>Everything works with a keyboard, on a phone and with motion turned off.</li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    import { need } from '../home/dom';
+    const sample = need('#sample');
+    for (const [id, set] of [['w', (v: string) => { sample.style.fontStretch = `${v}%`; }], ['g', (v: string) => { sample.style.fontWeight = v; }]] as const) {
+      const dial = need<HTMLInputElement>(`#${id}`), say = need(`#${id}-say`);
+      dial.addEventListener('input', () => { set(dial.value); say.textContent = dial.value; });
+    }
+  </script>
+</Base>

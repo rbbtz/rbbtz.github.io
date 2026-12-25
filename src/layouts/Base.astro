@@ -1,0 +1,65 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props { title: string; description: string; path: string }
+const { title, description, path } = Astro.props;
+const url = `https://rbbtz.github.io${path}`;
+const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='28' cy='28' r='21' fill='%23f48067'/%3E%3Ccircle cx='72' cy='28' r='21' fill='%23253122'/%3E%3Ccircle cx='28' cy='72' r='21' fill='%23a5c8d1'/%3E%3Ccircle cx='72' cy='72' r='21' fill='%23437742'/%3E%3C/svg%3E";
+// Fetch a project when someone points at it, so it opens at once.
+const ahead = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*/' }, { not: { href_matches: '/memo/*' } }] }, eagerness: 'moderate' }] });
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Rob Betz" />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content="https://rbbtz.github.io/img/share.jpg?v=3" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={icon} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/font/google-sans-flex-wide.woff2" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/img/icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <script is:inline>
+      document.documentElement.className = 'js';
+      // Which shape on this page stands for that address? The one in view wins.
+      const shapeFor = (url, clicked) => {
+        const path = new URL(url, location.href).pathname;
+        const hits = [...document.querySelectorAll('.tile, .card, .pile a')].filter((el) => (el.matches('a') ? el : el.querySelector('h3 a, .open'))?.pathname === path);
+        return (clicked && hits.find((el) => el.contains(clicked))) || hits.find((el) => { const b = el.getBoundingClientRect(); return b.bottom > 40 && b.top < innerHeight - 40 && !el.matches('.pile a'); });
+      };
+      let clicked = null;
+      addEventListener('click', (e) => { clicked = e.target; }, true);
+      const lend = async (transition, url, from) => {
+        const el = shapeFor(url, from);
+        if (!el) return;
+        el.style.viewTransitionName = 'stage';
+        await transition.finished.catch(() => {});
+        el.style.viewTransitionName = '';
+      };
+      // Leaving: the shape you chose opens into the page. Coming back: the page folds into its shape.
+      addEventListener('pageswap', (e) => { if (e.viewTransition && e.activation) lend(e.viewTransition, e.activation.entry.url, clicked); });
+      addEventListener('pagereveal', (e) => {
+        const from = window.navigation?.activation?.from?.url;
+        if (!e.viewTransition || !from) return;
+        e.viewTransition.types?.add('fold');
+        lend(e.viewTransition, from);
+      });
+    </script>
+    <script is:inline type="speculationrules" set:html={ahead} />
+    <script is:inline type="module" src="/shell.js"></script>
+  </head>
+  <body><slot /></body>
+</html>

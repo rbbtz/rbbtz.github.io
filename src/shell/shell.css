@@ -1,0 +1,10 @@
+/* Loaded by every project page. */
+@import "../styles/stage.css";
+
+html { view-transition-name: stage; }
+portfolio-shell { view-transition-name: portfolio-dock; }
+@font-face { font-family: "Portfolio Sans"; src: url("https://rbbtz.github.io/font/google-sans-flex-wide.woff2") format("woff2"); font-weight: 400 760; font-stretch: 25% 151%; font-display: swap; }
+/* Room for the dock under the last line of the page. */
+body::after { content: ""; display: block; height: 84px; }
+@media print { portfolio-shell { display: none; } body::after { display: none; } }
+

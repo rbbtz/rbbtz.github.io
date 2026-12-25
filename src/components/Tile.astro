@@ -1,0 +1,14 @@
+---
+import { codeOf, type Project, urlOf } from '../lib/project';
+import Shape from './Shape.astro';
+
+interface Props { project: Project }
+const { project: p } = Astro.props;
+---
+<li class:list={['tile', `on-${p.ground}`, { wide: p.tools }]} data-f={p.fields.join(' ')}>
+  <Shape glyph={p.glyph} />
+  <h3><a href={urlOf(p.id)}>{p.question}</a></h3>
+  <p>{p.answer}</p>
+  {p.tools && <ul class="tools">{p.tools.map((t) => <li><a href={urlOf(p.id) + t.href}>{t.name}</a></li>)}</ul>}
+  <p class="foot"><span>{p.name}</span><span><button type="button" data-notes={p.id}>Notes<span class="sr"> on {p.name}</span></button><a href={codeOf(p.id)}>Code<span class="sr"> for {p.name}</span></a></span></p>
+</li>

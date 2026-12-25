@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Card from '../components/Card.astro';
+import Filters from '../components/Filters.astro';
+import Shape from '../components/Shape.astro';
+import Tile from '../components/Tile.astro';
+import featured from '../content/featured.json';
+import order from '../content/projects.json';
+import Base from '../layouts/Base.astro';
+import { urlOf } from '../lib/project';
+import '../styles/home.css';
+
+const all = (await getCollection('projects')).map((e) => e.data);
+const byId = new Map(all.map((p) => [p.id, p]));
+const need = (id: string) => byId.get(id) ?? (() => { throw new Error(`No project called ${id}`); })();
+const projects = order.map((o) => need(o.id));
+const cards = featured.map((f) => ({ ...f, project: need(f.id) }));
+const CODE = '<path d="M34 30 14 50l20 20M66 30l20 20-20 20" fill="none" stroke="var(--p)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="50" r="7" fill="var(--t)"/>';
+const SYSTEM = '<circle cx="30" cy="30" r="20" fill="var(--p)"/><rect x="54" y="10" width="38" height="38" rx="12" fill="var(--q)"/><rect x="10" y="56" width="38" height="34" rx="17" fill="var(--q)"/><circle cx="73" cy="73" r="17" fill="var(--t)"/>';
+const SAVE = '<path d="M50 12v38M33 36l17 17 17-17" fill="none" stroke="var(--p)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 58a6 6 0 0 1 6-6h8a6 6 0 0 1 6 5c2 8 9 13 18 13s16-5 18-13a6 6 0 0 1 6-5h8a6 6 0 0 1 6 6v18a14 14 0 0 1-14 14H26a14 14 0 0 1-14-14Z" fill="var(--q)"/>';
+---
+<Base title="Rob Betz, product manager" description="Thirty questions, answered. Live tools and code by Rob Betz, a product manager in Brooklyn." path="/">
+  <header class="hero">
+    <h1>Thirty questions, answered.</h1>
+    <div class="poster" aria-hidden="true"></div>
+    <p class="say"><span class="intro">I'm Rob Betz, a product manager in Brooklyn. I take a problem companies have now, build a tool for it and say where it falls short.</span><span class="now" aria-hidden="true"></span></p>
+    <div class="row"><Filters projects={projects} /><button type="button" class="seek" data-search hidden>Search <kbd></kbd></button></div>
+    <nav class="pile" aria-label="All thirty projects">
+      {projects.map((p) => <a class={`on-${p.ground}`} data-f={p.fields.join(' ')} data-g={p.ground} data-n={p.name} data-a={p.answer} href={urlOf(p.id)} aria-label={p.question}><Shape glyph={p.glyph} /></a>)}
+    </nav>
+  </header>
+  <main>
+    <div class="stack">{cards.map((c, i) => <Card project={c.project} figure={c.figure} text={c.text} extra={c.extra} first={i === 0} />)}</div>
+    <section id="all" class="all" aria-labelledby="all-h">
+      <div class="top"><h2 id="all-h">All thirty</h2><Filters projects={projects} /></div>
+      <p class="sr" role="status" id="count"></p>
+      <ul class="wall">
+        {projects.map((p) => <Tile project={p} />)}
+        <li class="tile end on-coral"><Shape glyph={SYSTEM} /><h3><a href="/system/">See the design system</a></h3><p>Five colors, one typeface and three shapes hold all thirty together.</p></li>
+        <li class="tile end on-ink"><Shape glyph={CODE} /><h3><a href="https://github.com/rbbtz?tab=repositories">See the code</a></h3><p>All of it is public on GitHub.</p></li>
+        <li class="tile end on-green" id="offline"><Shape glyph={SAVE} /><h3>Take it offline</h3><p id="offline-say">Open the page online once, and this saves all thirty projects to your device.</p><p class="foot"><button type="button" id="save" hidden>Save</button></p></li>
+      </ul>
+    </section>
+    <section class="about">
+      <h2>About</h2>
+      <div>
+        <p>I work in wearable technology and sports safety, where I took a protective headgear product from requirements to public release. Earlier I managed gallery software and medical education projects.</p>
+        <p>I scope integrations, untangle broken imports and settle product questions with SQL.</p>
+        <p>I trained in painting and art history. Every project shares one set of colors and draws its own problem.</p>
+        <p>These projects are independent and use public or invented data. <a href="https://github.com/rbbtz">More on GitHub</a>.</p>
+      </div>
+    </section>
+  </main>
+  <nav class="dock away" aria-label="Jump to a project">
+    {cards.map((c) => <a class={`on-${c.project.ground}`} href={`#${c.id}`}><Shape glyph={c.project.glyph} /><span>{c.project.name}</span></a>)}
+    <a class="every" href="#all"><b aria-hidden="true">30</b><span>All thirty projects</span></a>
+  </nav>
+  <script>import '../home/main';</script>
+</Base>

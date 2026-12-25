@@ -1,0 +1,32 @@
+@import "./stage.css";
+
+/* Thirty projects, thirty symbols, one set of soft shapes. */
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("/font/google-sans-flex-wide.woff2") format("woff2");
+  font-weight: 400 760;
+  font-stretch: 25% 151%;
+  font-display: swap;
+}
+/* Arial sized to match, so the page does not move when the font arrives. */
+@font-face {
+  font-family: "Backup";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 101%;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--ink); font: 430 18px/1.5 "Google Sans Flex", "Backup", sans-serif; --gap: clamp(8px, 1vw, 14px); --pad: clamp(24px, 4.4vw, 72px); --spring: linear(0, .32 8%, .78 18%, 1.05 28%, 1.09 34%, 1.03 48%, .99 62%, 1); }
+h1, h2, p { margin: 0; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid #000; outline-offset: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A shape sits on one of five grounds. --p, --q and --t color the parts of its symbol. */
+:where(.tile, .card, .dock a, .pile a, .swatch) { --p: var(--ink); --q: #fff; --t: var(--coral); }
+.on-blue { --c: var(--blue); }
+.on-pale { --c: var(--pale); }
+.on-coral { --c: var(--coral); --t: var(--pale); }
+.on-ink { --c: var(--ink); --on: #fff; --p: #fff; --q: var(--coral); --t: var(--blue); --a: var(--coral); --go: var(--coral); --go-on: var(--ink); }
+.on-green { --c: var(--green); --on: #fff; --go: #fff; --go-on: var(--ink); --p: #fff; --q: var(--ink); --t: var(--coral); }

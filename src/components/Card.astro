@@ -1,0 +1,19 @@
+---
+import { codeOf, type Project, urlOf } from '../lib/project';
+import Shape from './Shape.astro';
+
+interface Props { project: Project; figure: string; text: string; extra?: { name: string; href: string }; first?: boolean }
+const { project: p, figure, text, extra, first } = Astro.props;
+---
+<section id={p.id} class={`card on-${p.ground}`}>
+  <div class="ask">
+    <p class="tag"><Shape glyph={p.glyph} />{p.name}</p>
+    <h2>{p.question}</h2>
+    <p class="num">{figure}</p>
+  </div>
+  <div class="tell">
+    <a class="pic" href={urlOf(p.id)} tabindex="-1" aria-hidden="true"><img src={`/img/${p.id}.jpg?v=7`} alt="" width="1200" height="630" loading={first ? 'eager' : 'lazy'} /></a>
+    <p class="answer">{text}</p>
+    <p class="go"><a class="open" href={urlOf(p.id)}>Open<span class="sr"> {p.name}</span></a> <button type="button" data-notes={p.id}>Notes<span class="sr"> on {p.name}</span></button> <a href={codeOf(p.id)}>Code<span class="sr"> for {p.name}</span></a>{extra && <a href={extra.href}>{extra.name}</a>}</p>
+  </div>
+</section>

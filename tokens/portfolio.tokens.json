@@ -1,0 +1,26 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Sanzo Wada, A Dictionary of Color Combinations, no. 341, with the pale yellow of no. 320. The two sets share their blue.",
+    "ink": { "$value": { "colorSpace": "srgb", "components": [0.1451, 0.1922, 0.1333], "hex": "#253122" }, "$description": "Text, and the dark ground" },
+    "green": { "$value": { "colorSpace": "srgb", "components": [0.2627, 0.4667, 0.2588], "hex": "#437742" }, "$description": "Ground for white text" },
+    "coral": { "$value": { "colorSpace": "srgb", "components": [0.9569, 0.502, 0.4039], "hex": "#f48067" }, "$description": "The one to look at first" },
+    "blue": { "$value": { "colorSpace": "srgb", "components": [0.6471, 0.7843, 0.8196], "hex": "#a5c8d1" }, "$description": "Calm ground" },
+    "pale": { "$value": { "colorSpace": "srgb", "components": [0.9608, 0.9255, 0.7608], "hex": "#f5ecc2" }, "$description": "Warm ground" },
+    "white": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" }, "$description": "Paper, and text on the two dark grounds" }
+  },
+  "font": {
+    "family": { "$type": "fontFamily", "$value": ["Google Sans Flex", "Backup", "sans-serif"] },
+    "weight": { "$type": "fontWeight", "body": { "$value": 430 }, "strong": { "$value": 620 }, "display": { "$value": 720 } }
+  },
+  "radius": {
+    "$type": "dimension",
+    "tile": { "$value": { "value": 40, "unit": "px" } },
+    "pill": { "$value": { "value": 99, "unit": "px" } }
+  },
+  "duration": {
+    "$type": "duration",
+    "quick": { "$value": { "value": 450, "unit": "ms" } },
+    "open": { "$value": { "value": 520, "unit": "ms" } }
+  }
+}

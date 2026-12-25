@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should an AI agent handle bank requests alone?</title>
+<meta name="description" content="A two-page decision memo on what to launch, what to hold back and how I know.">
+<meta name="author" content="Rob Betz">
+<link rel="canonical" href="https://rbbtz.github.io/memo/">
+<meta property="og:type" content="website"><meta property="og:title" content="Should an AI agent handle bank requests alone?"><meta property="og:description" content="A two-page decision memo on what to launch, what to hold back and how I know."><meta property="og:url" content="https://rbbtz.github.io/memo/"><meta property="og:image" content="https://rbbtz.github.io/img/share.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='28' cy='28' r='21' fill='%23f48067'/%3E%3Ccircle cx='72' cy='28' r='21' fill='%23253122'/%3E%3Ccircle cx='28' cy='72' r='21' fill='%23a5c8d1'/%3E%3Ccircle cx='72' cy='72' r='21' fill='%23437742'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../font/google-sans-flex.woff2">
+<link rel="stylesheet" href="memo.css">
+<link rel="stylesheet" href="/shell.css">
+<script type="module" src="/shell.js"></script>
+</head>
+<body class="memo">
+<main>
+<h1>Should an AI agent handle bank requests alone?</h1>
+<p class="lead">No. Let it draft the work, and have a person approve anything that moves money or changes an account.</p>
+<p class="by">Rob Betz, December 24, 2026. A personal study of public test data, not a real launch.</p>
+
+<h2>The job</h2>
+<p>A support manager wants to know which customer requests an AI agent can take off the queue. The risk arrives after a good demo, when the same request comes back and gets a different answer.</p>
+
+<h2>The failure that shaped this</h2>
+<p>One customer had four accounts with wrong charges. The same agent took the same call four times. It got the refunds right once. On the other tries it paid the wrong amount: $14 instead of $14.50, $37.50 instead of $27 and $17 instead of $14.50. It never asked a person for help.</p>
+
+<h2>How I know</h2>
+<p>I studied 3,492 recorded calls from tau2-bench, a public test by Sierra Research. Nine models each tried 97 bank jobs four times. My count matches every published score to within half a point.</p>
+<ul>
+<li><b>Demos flatter.</b> The best model got 55% of calls right. It got 35% of jobs right on all four tries.</li>
+<li><b>Clean tests run out.</b> I took jobs an agent had done right three times and checked the fourth. Across all nine models, 12% failed. The steadiest model failed 7.5%.</li>
+<li><b>Agents rarely call for help.</b> In 87% of failed calls, no person was asked to step in.</li>
+</ul>
+<p>I would want 95% on that fourth try before removing the person. No model reached it. I chose 95% while writing this, after seeing the data, so the next test should fix the bar first.</p>
+
+<table>
+<thead><tr><th scope="col">Kind of request</th><th scope="col">Calls right</th><th scope="col">Jobs right all four times</th></tr></thead>
+<tbody><tr><th scope="row">Choosing a card</th><td>79%</td><td>53%</td></tr><tr><th scope="row">Asking for a person</th><td>73%</td><td>50%</td></tr><tr><th scope="row">Disputes</th><td>27%</td><td>15%</td></tr><tr><th scope="row">Declined cards</th><td>22%</td><td>13%</td></tr><tr><th scope="row">Lost cards</th><td>14%</td><td>7%</td></tr></tbody>
+</table>
+<p class="note">All nine models together. Five of 13 kinds are shown.</p>
+
+<h2 class="turn">What I would launch</h2>
+<ul>
+<li><b>Card advice, as a draft.</b> The agent writes the recommendation and a person sends it. This was the strongest kind of request, at 79%.</li>
+<li><b>Handing over to a person.</b> When a customer asks for one, transfer the call with a fixed rule. The agent only writes the summary.</li>
+</ul>
+
+<h2>What I would not launch</h2>
+<ul>
+<li><b>Lost cards, declined cards and disputes.</b> Agents got 27% or fewer of these calls right. A mistake here could leave a stolen card active.</li>
+<li><b>Any refund or credit without approval.</b> Half of all failures were a wrong detail, often one that reads as correct.</li>
+</ul>
+
+<h2>When the agent is wrong</h2>
+<p>The safety check cannot depend on the agent noticing its own mistake. The system should stop every credit, card order and closure until a person approves it. The screen should show the amount, the rule behind it and the account, so checking is quicker than doing the job again.</p>
+
+<h2>What would change my mind</h2>
+<ul>
+<li><b>A longer test.</b> Four clean tries prove little. It takes 59 in a row to be 95% confident that a job works at least 95% of the time. For the ten card jobs, that is 590 calls.</li>
+<li><b>Real corrections.</b> I would track how often reviewers change a draft. The limit for wrong payments that get approved is zero.</li>
+</ul>
+
+<h2>Limits</h2>
+<p>An AI played the customer and the bank is invented. No model solved 16 of the 97 jobs, which may point to faults in the test. The groups and the reasons for each failure are my own reading.</p>
+<p class="links"><a href="https://rbbtz.github.io/four-tries/">See every call in Four Tries</a> <a href="https://github.com/sierra-research/tau2-bench">Source of the recordings</a> <a class="screen" href="Four Tries decision memo.pdf">Download as PDF</a> <a class="screen" href="../">All projects</a></p>
+</main>
+</body>
+</html>
