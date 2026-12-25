@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign Off</title>
+<meta name="description" content="Shows which AI is already making important decisions without its safeguards in place, and what to close first.">
+<meta name="author" content="Rob Betz">
+<link rel="canonical" href="https://rbbtz.github.io/sign-off/">
+<meta property="og:type" content="website"><meta property="og:title" content="Sign Off"><meta property="og:description" content="Shows which AI is already making important decisions without its safeguards in place, and what to close first."><meta property="og:url" content="https://rbbtz.github.io/sign-off/"><meta property="og:image" content="https://rbbtz.github.io/sign-off/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23a5c8d1'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23253122'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="src/font.woff2">
+<link rel="stylesheet" href="src/system.css">
+<link rel="stylesheet" href="src/style.css">
+<!-- The dock, search and notes shared by every project. The page works without them. -->
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } html { view-transition-name: stage; }</style>
+<link rel="stylesheet" href="https://rbbtz.github.io/shell.css">
+<script type="module" src="https://rbbtz.github.io/shell.js"></script>
+</head>
+<body>
+<main>
+<div class="stage"><header class="bar"><p>Sign Off</p><a href="https://rbbtz.github.io/">Rob Betz</a></header>
+<section class="hero"><h1 id="headline">34 of 227 are ready</h1><p class="lede">The US government lists the AI it uses. These 227 are switched on and can seriously affect a person. Each one needs eight safeguards. Each column here is one AI.</p>
+<div class="row pick" id="pick" role="group" aria-label="Show one agency"></div><div class="grid" id="grid"></div>
+<div class="key"><span><i class="y"></i>In place</span><span><i class="n"></i>Not needed</span><span><i class="w"></i>Still working on it</span><span><i class="b"></i>Left blank</span></div></section></div>
+<section class="panel one" id="one" aria-live="polite"></section>
+<section class="panel yours"><div><h2>Should yours launch?</h2><form id="form"><label for="name">What does the AI do?</label><input class="field" id="name" value="Sorts insurance claims" autocomplete="off"><div class="row"><button type="button" class="btn" id="high" aria-pressed="true">It affects someone's money, health, job or rights</button><button type="button" class="btn" id="live" aria-pressed="false">It is already in use</button></div><div id="asks"></div></form></div><div class="call" id="call" role="status"></div></section>
+<section class="panel facts" aria-label="About this tool"><div><h2 class="mid">How it decides</h2><ul><li>The eight safeguards come from <a href="https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf">federal memo M-25-21</a>.</li><li>No test, nobody watching or no way to stop it means do not launch. That rule is mine, not the memo&#39;s.</li><li>It gives a decision and a list of what to close. It does not give a score.</li></ul></div><div><h2 class="mid">What it cannot tell you</h2><ul><li>Whether a safeguard is any good. Agencies report on themselves.</li><li>Whether a blank means no. Every live entry from Veterans Affairs left these questions blank in the public list.</li><li>Where things stand today. Agencies filed around the end of 2025, and their deadline was April 3, 2026.</li></ul></div><div><h2 class="mid">Where the data comes from</h2><ul><li><a href="https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory">2025 Federal AI Use Case Inventory</a>, published by the Office of Management and Budget.</li><li>3,611 uses in all. 445 are marked high impact, and 227 of those are deployed.</li></ul></div></section>
+</main>
+<footer><p>By <a href="https://github.com/rbbtz">Rob Betz</a></p><p><a href="https://github.com/rbbtz/sign-off">See the code</a></p><p><a href="https://rbbtz.github.io/#all">All my projects</a></p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

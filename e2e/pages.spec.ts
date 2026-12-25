@@ -1,7 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-for (const path of ['/', '/system/', '/memo/'])
+// The nine projects that live in this repository.
+const HERE = ['real-date', 'sign-off', 'what-moved', 'stop-list', 'set-the-bar', 'seen-before', 'plain-text', 'still-standing', 'color-trade'];
+
+for (const path of ['/', '/all/', '/system/', '/memo/', ...HERE.map((id) => `/${id}/`)])
   test(`${path} has no errors, accessibility faults or sideways scrolling`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -12,22 +15,51 @@ for (const path of ['/', '/system/', '/memo/'])
     expect(errors).toEqual([]);
   });
 
-test('the headline fits the page', async ({ page }) => {
+test('the home page tools answer when someone changes them', async ({ page }) => {
   await page.goto('/');
+  await page.locator('#works').fill('600');
+  await expect(page.locator('#p-records .big')).toHaveText('80 hours');
+  for (const name of ['No gaps or repeats', 'App shows the same']) await page.getByRole('button', { name }).click();
+  await expect(page.locator('.call')).toContainText('Ready to demo');
+  await page.locator('#late').fill('4');
+  await expect(page.locator('#p-courses .big')).toHaveText('On time');
+  await page.locator('#late').fill('5');
+  await expect(page.locator('#p-courses .big')).toHaveText('1 day late');
+  await page.getByRole('button', { name: 'Titles' }).click();
+  await expect(page.locator('#p-audit .big')).toHaveText('28,653');
+});
+
+test('the home page fits the smallest phones and shows every picture', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  for (const img of await page.locator('#six img').all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  }
+});
+
+test('an old link to the full list still works', async ({ page }) => {
+  await page.goto('/#all');
+  await expect(page).toHaveURL(/\/all\/$/);
+});
+
+test('the headline fits the page', async ({ page }) => {
+  await page.goto('/all/');
   await page.waitForTimeout(1500);
   expect(await page.locator('.poster').evaluate((p) => p.scrollWidth - p.clientWidth)).toBeLessThanOrEqual(1);
 });
 
 test('a field shows only its projects', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/all/');
   await page.locator('.all .pick button', { hasText: 'Fintech' }).click();
-  await expect(page.locator('.tile[data-f]:visible')).toHaveCount(7);
-  await expect(page.locator('#count')).toHaveText('7 projects shown');
+  await expect(page.locator('.tile[data-f]:visible')).toHaveCount(9);
+  await expect(page.locator('#count')).toHaveText('9 projects shown');
 });
 
 test('search works from the keyboard', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Phones have no shortcut');
-  await page.goto('/');
+  await page.goto('/all/');
   await page.waitForTimeout(500);
   await page.keyboard.press('Control+k');
   const box = page.getByRole('combobox', { name: 'Search projects' });
@@ -42,7 +74,7 @@ test('search works from the keyboard', async ({ page, isMobile }) => {
 });
 
 test('notes open from a tile and close again', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/all/');
   await page.getByRole('button', { name: 'Notes on Import Check' }).last().click();
   const notes = page.getByRole('dialog', { name: 'Notes on Import Check' });
   await expect(notes.getByText('A blocked row beats a wrong row.')).toBeVisible();
@@ -55,7 +87,7 @@ for (const spot of ['circle', 'headline', 'answer', 'empty space'])
   test(`a second tap on the ${spot} opens the project`, async ({ page, isMobile }) => {
     test.skip(!isMobile, 'A mouse opens it with one click');
     await page.route('**/first-glance/', (r) => r.fulfill({ contentType: 'text/html', body: 'First Glance' }));
-    await page.goto('/');
+    await page.goto('/all/');
     await page.waitForTimeout(2500);
     await page.locator('.hero .pick button', { hasText: 'Design' }).tap();
     await page.waitForTimeout(2500);
@@ -64,7 +96,7 @@ for (const spot of ['circle', 'headline', 'answer', 'empty space'])
     await expect(page.locator('.now')).toContainText('Tap again to open.');
     // Leave time for a page that should not be opening yet.
     await page.waitForTimeout(1000);
-    await expect(page).toHaveURL('/');
+    await expect(page).toHaveURL('/all/');
     if (spot === 'circle') await circle.tap();
     else if (spot === 'headline') await page.locator('.poster').tap();
     else if (spot === 'answer') await page.locator('.now').tap();
@@ -77,7 +109,7 @@ for (const spot of ['circle', 'headline', 'answer', 'empty space'])
 
 test('the circles stay on the page when its height changes a little', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Phone toolbars cause this');
-  await page.goto('/');
+  await page.goto('/all/');
   await page.waitForTimeout(3000);
   const size = page.viewportSize();
   if (!size) throw new Error('No viewport');

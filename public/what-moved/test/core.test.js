@@ -1,0 +1,11 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
+import { headline, pair, readOwn, split, total } from '../src/core.js';
+const D = JSON.parse(readFileSync(new URL('../data/sales.json', import.meta.url)));
+const M = (o) => new Map(Object.entries(o).map(([k, [q, r]]) => [k, { q, r }])), sum = (p) => Object.values(p).reduce((a, b) => a + b, 0);
+test('a price rise alone is all price', () => { const s = split(M({ a: [10, 100] }), M({ a: [10, 120] })); assert.equal(s.parts.price, 20); assert.equal(s.parts.volume, 0); assert.equal(s.parts.mix, 0); });
+test('selling more at the same price is all volume', () => { const s = split(M({ a: [10, 100] }), M({ a: [15, 150] })); assert.equal(s.parts.volume, 50); assert.equal(s.parts.price, 0); });
+test('swapping cheap for dear is all mix', () => { const s = split(M({ a: [10, 10], b: [10, 100] }), M({ a: [5, 5], b: [15, 150] })); assert.equal(Math.round(s.parts.mix), 45); assert.equal(s.parts.volume, 0); });
+test('new and dropped products are kept apart', () => { const s = split(M({ a: [1, 10] }), M({ b: [1, 30] })); assert.deepEqual([s.parts.added, s.parts.gone], [30, -10]); });
+test('the parts add up in every window', () => { for (let f = 0; f < 12; f++) for (let t = f; t < 12; t++) { const [a, b] = pair(f, t), s = split(total(D.items, a), total(D.items, b)); assert.ok(Math.abs(s.start + sum(s.parts) - s.end) < 0.01); } });
+test('autumn 2011 against autumn 2010', () => { const [a, b] = pair(9, 11), s = split(total(D.items, a), total(D.items, b)); assert.deepEqual([D.months[9], D.months[21]], ['2010-09', '2011-09']); assert.equal(Math.round(s.start / 1000), 3305); assert.equal(Math.round(s.end / 1000), 3501); assert.equal(Math.round(s.parts.added / 1000), 1158); assert.match(headline(s, (v) => Math.round(v)), /Without new products they fell/); });
+test('reads a pasted table', () => { const o = readOwn('code,name,u0,s0,u1,s1\nA,Lamp,10,$100,12,130\nB,Rug,,,3,90\nC,Bad,x,1,2,3'); assert.equal(o.before.size, 1); assert.equal(o.after.size, 2); assert.deepEqual(o.bad, [4]); });

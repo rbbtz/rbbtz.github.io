@@ -5,3 +5,5 @@ src/styles/tokens.css
 src/lib/tokens.json
 test-results/
 playwright-report/
+public/*/vendor/*.tflite
+public/*/vendor/vision*

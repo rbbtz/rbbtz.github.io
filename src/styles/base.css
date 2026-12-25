@@ -1,6 +1,6 @@
 @import "./stage.css";
 
-/* Thirty projects, thirty symbols, one set of soft shapes. */
+/* One symbol for each project, one set of soft shapes. */
 @font-face {
   font-family: "Google Sans Flex";
   src: url("/font/google-sans-flex-wide.woff2") format("woff2");

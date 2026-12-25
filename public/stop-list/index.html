@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop List</title>
+<meta name="description" content="Shows what a team has to stop to make room for a new project, and whether the trade is worth it.">
+<meta name="author" content="Rob Betz">
+<link rel="canonical" href="https://rbbtz.github.io/stop-list/">
+<meta property="og:type" content="website"><meta property="og:title" content="Stop List"><meta property="og:description" content="Shows what a team has to stop to make room for a new project, and whether the trade is worth it."><meta property="og:url" content="https://rbbtz.github.io/stop-list/"><meta property="og:image" content="https://rbbtz.github.io/stop-list/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23437742'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23f5ecc2'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="src/font.woff2">
+<link rel="stylesheet" href="src/system.css">
+<link rel="stylesheet" href="src/style.css">
+<!-- The dock, search and notes shared by every project. The page works without them. -->
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } html { view-transition-name: stage; }</style>
+<link rel="stylesheet" href="https://rbbtz.github.io/shell.css">
+<script type="module" src="https://rbbtz.github.io/shell.js"></script>
+</head>
+<body>
+<main>
+<div class="stage"><header class="bar"><p>Stop List</p><a href="https://rbbtz.github.io/">Rob Betz</a></header>
+<section class="hero"><h1 id="headline">What do we stop?</h1><p class="lede" id="lede"></p><div class="lanes" id="lanes"></div></section></div>
+<section class="panel knobs"><div><h2>The new project</h2><p class="note">Change anything. The plan is worked out again each time.</p></div><div class="sliders" id="sliders"></div></section>
+<section class="panel plan"><h2 id="planhead">The whole plan</h2><p>Each value is a guess with a range. I replayed the choice 400 times with every value landing somewhere in its range. A project that stays in almost every time is a safe yes.</p><div class="scroll" tabindex="0" role="region" aria-labelledby="planhead"><table id="table"></table></div><p class="row"><button class="btn full" type="button" id="copy">Copy the decision</button><button class="btn" type="button" id="reset">Start over</button></p></section>
+<section class="panel facts" aria-label="About this tool"><div><h2 class="mid">How it chooses</h2><ul><li>It finds the most valuable set of projects that the people can staff.</li><li>It checks engineers, designers and data people separately. Spare designers cannot write code.</li><li>The answer is exact. A test compares it with checking every combination.</li></ul></div><div><h2 class="mid">What it cannot tell you</h2><ul><li>What a project is really worth. It shows how much the answer depends on that guess.</li><li>Who is on the team. Two engineers are not always the same as two others.</li><li>What people lose when their work is stopped.</li></ul></div><div><h2 class="mid">Where the data comes from</h2><ul><li>The company, projects and values are invented.</li><li><a href="https://github.com/rbbtz/stop-list">The code</a> takes any list with the same columns.</li></ul></div></section>
+</main>
+<footer><p>By <a href="https://github.com/rbbtz">Rob Betz</a></p><p><a href="https://github.com/rbbtz/stop-list">See the code</a></p><p><a href="https://rbbtz.github.io/#all">All my projects</a></p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

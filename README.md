@@ -1,21 +1,25 @@
-# Thirty-four questions, answered
+# Rob Betz, product manager
 
-**The home page for my projects, and the system that holds them together.** [Open it](https://rbbtz.github.io/)
+**My site: four pieces of work, forty-three projects and the system that holds them together.** [Open it](https://rbbtz.github.io/)
 
 [![Test and publish](https://github.com/rbbtz/rbbtz.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/rbbtz/rbbtz.github.io/actions/workflows/deploy.yml)
 
-![Soft circles piled under the words Thirty-four questions, answered](public/img/share.jpg)
+![The words I ship products and fix what slows them down, above four results](public/img/share.jpg)
 
 ## The problem
 
-Thirty-four projects live in thirty-four repositories with their own code. Someone who opened one from a link had no way to reach the others, and each page had to be learned from scratch.
+Someone opening a portfolio has a few minutes. Forty-three projects do not fit in them, so the home page leads with four pieces of work and the rest have their own page.
+
+Most projects live in their own repositories with their own code. Someone who opened one from a link had no way to reach the others, and each page had to be learned from scratch.
 
 ## What it does
 
 | Feature | Why it is there |
 |---|---|
+| A tool beside each piece of work | A visitor can try the method, not only read about it |
+| [All forty-three projects](https://rbbtz.github.io/all/) | Filter by field or search |
 | One dock on every project | Home, notes, search and the next project are always one tap away |
-| Search with Command K or Control K | That is too many to scan for one topic |
+| Search with Command K or Control K | Forty-three is too many to scan for one topic |
 | Notes on each project | The problem, the call I made, its known limits and what I would measure |
 | A shape opens into its page | You can see where you came from, and where you return to |
 | [Design system](https://rbbtz.github.io/system/) | Five colors, one typeface and three shapes, with the contrast of every pair worked out |
@@ -34,6 +38,9 @@ Thirty-four projects live in thirty-four repositories with their own code. Someo
 
 - `src/content/projects.json` holds every project.
 - `src/lib/` holds the logic with no page code: the pile, the stretching type, search and contrast.
+- `src/home/work.ts` draws the four tools on the home page.
+- `scripts/vision.mjs` fetches Google's vision files for two projects and checks each one.
+- `public/` also holds nine projects that live here instead of in their own repository. Each has a README and its own tests.
 - `src/shell/` is the dock. Each project loads it with two lines from this address.
 - `public/memo/` is a two-page decision memo based on [Four Tries](https://github.com/rbbtz/four-tries).
 

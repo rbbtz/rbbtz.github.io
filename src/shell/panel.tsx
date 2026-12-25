@@ -47,6 +47,7 @@ function Search({ list, notes }: { list: Project[]; notes: (id: string) => void 
         </Command.Group>
         <Command.Group heading="Go to">
           <Command.Item onSelect={() => go('/')}>Home</Command.Item>
+          <Command.Item onSelect={() => go('/all/')}>All forty-three projects</Command.Item>
           <Command.Item onSelect={() => go('/system/')}>Design system</Command.Item>
           <Command.Item onSelect={() => go('/memo/')}>Four Tries decision memo</Command.Item>
           <Command.Item onSelect={() => go('https://github.com/rbbtz')}>GitHub</Command.Item>

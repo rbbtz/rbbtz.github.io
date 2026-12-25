@@ -9,7 +9,7 @@ import { rank } from '../src/lib/search';
 
 describe('content', () => {
   const projects = raw.map((p) => projectSchema.parse(p));
-  it('holds thirty-four different projects', () => expect(new Set(projects.map((p) => p.id)).size).toBe(34));
+  it('holds forty-three different projects', () => expect(new Set(projects.map((p) => p.id)).size).toBe(43));
   it('features only projects that exist', () => { for (const f of featured) expect(projects.some((p) => p.id === f.id)).toBe(true); });
   it('uses no long dashes', () => expect(JSON.stringify([raw, featured])).not.toMatch(/[\u2013\u2014]/));
 });

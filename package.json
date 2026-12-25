@@ -6,11 +6,11 @@
   "license": "MIT",
   "scripts": {
     "tokens": "style-dictionary build --config tokens/config.mjs",
-    "dev": "npm run tokens && astro dev",
-    "build": "npm run tokens && astro build && vite build --config vite.shell.config.ts && node scripts/offline.mjs",
+    "dev": "npm run tokens && node scripts/vision.mjs && astro dev",
+    "build": "npm run tokens && node scripts/vision.mjs && astro build && vite build --config vite.shell.config.ts && node scripts/offline.mjs",
     "check": "astro check",
     "lint": "biome check .",
-    "test": "vitest run",
+    "test": "vitest run && node --test \"public/*/test/*.test.js\"",
     "e2e": "playwright test"
   },
   "dependencies": {
@@ -22,6 +22,7 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "^2.6.12",
+    "@mediapipe/tasks-vision": "1.5.0",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

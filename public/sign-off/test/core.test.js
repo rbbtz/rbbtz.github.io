@@ -1,0 +1,11 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
+import { GUARDS, brief, decide, state } from '../src/core.js';
+const D = JSON.parse(readFileSync(new URL('../data/uses.json', import.meta.url)));
+test('the list: 227 live, 34 ready, 101 blank, 92 open', () => { const c = {}; for (const r of D.rows) c[state(r[5])] = (c[state(r[5])] ?? 0) + 1; assert.deepEqual([D.rows.length, c.ready, c.blank, c.open], [227, 34, 101, 92]); });
+test('every row has eight known marks', () => { for (const r of D.rows) assert.match(r[5], /^[yn~?]{8}$/); });
+test('low stakes need no sign off', () => assert.equal(decide({ high: false, live: false, marks: '????????' }).call, 'go'));
+test('untested means stop', () => assert.equal(decide({ high: true, live: false, marks: '~yyyyyyy' }).call, 'stop'));
+test('no appeal means a deadline, not a stop', () => { const d = decide({ high: true, live: true, marks: 'yyyyyy~y' }); assert.equal(d.call, 'wait'); assert.equal(d.gaps[0].id, 'appeal'); });
+test('all in place means go', () => assert.equal(decide({ high: true, live: false, marks: 'yyyyynny' }).call, 'go'));
+test('the brief names each gap', () => { const t = brief('Claims triage', decide({ high: true, live: false, marks: '~yyyyy~y' })); assert.match(t, /test it on real cases and give people a way to challenge it/); });
+test('there are eight safeguards', () => assert.equal(GUARDS.length, 8));

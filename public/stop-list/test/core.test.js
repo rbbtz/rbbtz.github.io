@@ -1,0 +1,10 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { BET, PLAN, TEAM } from '../data/plan.js'; import { SKILLS, best, change, dice, steady } from '../src/core.js';
+const brute = (items, team) => { let top = 0; for (let m = 0; m < 1 << items.length; m++) { const s = items.filter((_, i) => m >> i & 1); if (items.some((p) => p.must && !s.includes(p))) continue; if (SKILLS.every((k) => s.reduce((a, p) => a + p[k], 0) <= team[k])) top = Math.max(top, s.reduce((a, p) => a + p.value, 0)); } return top; };
+test('matches checking every combination', () => assert.equal(best(PLAN, TEAM).value, brute(PLAN, TEAM)));
+test('matches on 60 random plans', () => { const r = dice(5); for (let i = 0; i < 60; i++) { const n = (k) => Math.floor(r() * k), items = Array.from({ length: 11 }, (_, j) => ({ id: j, eng: n(6), design: n(3), data: n(3), value: 1 + n(500), must: r() < 0.08 })), team = { eng: 8 + n(12), design: 2 + n(6), data: 2 + n(6) }, b = best(items, team); if (b.fits) assert.equal(b.value, brute(items, team)); } });
+test('never uses more people than there are', () => { const b = best(PLAN, TEAM); for (const k of SKILLS) assert.ok(b.used[k] <= TEAM[k]); });
+test('promised work always stays', () => assert.ok(change(PLAN, TEAM, BET).next.ids.has('soc')));
+test('the new project pushes work out', () => { const c = change(PLAN, TEAM, BET); assert.ok(c.stop.length > 0); assert.ok(c.next.ids.has('bet')); console.log(c.stop.map((p) => p.name), c.start.map((p) => p.name), c.gain, [...c.now.ids]); });
+test('says when a must-do plan cannot fit', () => assert.equal(best([{ id: 1, eng: 9, design: 0, data: 0, value: 1, must: true }], { eng: 3, design: 0, data: 0 }).fits, false));
+test('certain values give a certain answer', () => { const s = steady(PLAN.map((p) => ({ ...p, doubt: 0 })), TEAM, 20); for (const v of s.values()) assert.ok(v === 0 || v === 1); });

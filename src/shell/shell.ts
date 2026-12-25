@@ -1,6 +1,6 @@
 /**
  * The dock on every project page: home, notes, search and the next project.
- * It is a web component, so thirty pages with thirty stylesheets cannot restyle it.
+ * It is a web component, so forty pages with forty stylesheets cannot restyle it.
  * React and the search box load only when someone asks for them.
  */
 declare const PROJECTS: { id: string; name: string }[];
@@ -39,7 +39,7 @@ async function ask(want: Ask) {
   } catch {
     panel = undefined;
     // Without a connection the search box may be missing. The home page always works.
-    if (want.view === 'search' && here >= 0) location.href = '/#all';
+    if (want.view === 'search' && here >= 0) location.href = '/all/';
   }
 }
 

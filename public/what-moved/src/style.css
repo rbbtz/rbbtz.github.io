@@ -1,0 +1,13 @@
+:root { --ground: var(--pale); }
+#when { margin-top: 22px; } .yr { font-weight: 560; }
+#bridge { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(4px, 1vw, 18px); height: clamp(300px, 46vh, 520px); margin-top: 26px; padding-top: 34px; }
+.col { position: relative; border: 0; background: none; padding: 0 0 38px; margin: 0; text-align: center; height: 100%; } button.col { cursor: pointer; }
+.col .slab { position: absolute; left: 0; right: 0; border-radius: clamp(8px, 1.4vw, 26px); min-height: 8px; margin-bottom: 38px; transition: bottom .7s var(--spring), height .7s var(--spring), border-radius .5s var(--spring); }
+.col b { position: absolute; left: -12px; right: -12px; margin-bottom: 38px; font-size: clamp(13px, 1.5vw, 26px); font-weight: 690; letter-spacing: -.02em; transition: bottom .7s var(--spring); white-space: nowrap; }
+.col em { position: absolute; left: -6px; right: -6px; bottom: 0; font-style: normal; font-weight: 600; font-size: clamp(12px, 1.1vw, 18px); padding: 5px 0; border-radius: 99px; } .col[aria-pressed="true"] em { background: var(--ink); color: #fff; } button.col:hover .slab { border-radius: 40px; }
+.col { height: calc(100% - 0px); } .col .slab, .col b { --floor: 38px; }
+.who { background: var(--mist); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px clamp(28px, 5vw, 80px); } .who p { margin-top: 14px; font-size: 20px; max-width: 36ch; } .who .mixsay { font-size: clamp(22px, 2.4vw, 38px); line-height: 1.2; margin: 0; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 50px; } .cols li { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding: 9px 0; } .cols li i { grid-column: 1 / -1; height: 9px; border-radius: 9px; } .cols li b { font-weight: 660; }
+.own { background: var(--blue); --soft: var(--ink); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 26px clamp(28px, 5vw, 80px); } .own p { margin-top: 16px; max-width: 46ch; } .own label { font-weight: 600; display: block; margin-bottom: 6px; } .own textarea { min-height: 220px; }
+@media (max-width: 860px) { .who { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .col em { font-size: 11.5px; } .col b { font-size: 11.5px; } }

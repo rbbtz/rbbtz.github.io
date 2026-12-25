@@ -1,36 +1,32 @@
 [
-  {
-    "id": "patch-first",
-    "figure": "1 of 92",
-    "text": "That is how many holes in Apache Superset 3.0.0 are on the government list of holes used in attacks. A severity score marks 34 as urgent. Paste your own dependency file to sort yours."
-  },
-  {
-    "id": "import-check",
-    "figure": "137",
-    "text": "That many of 243 rows in a sample customer file can load today. Another 103 wait for an answer, and one answer from the customer frees 78 of them."
-  },
-  {
-    "id": "model-bill",
-    "figure": "$15",
-    "text": "Or $4,640, for the same 10,000 requests a day. It reads live prices, turns words into a monthly bill and draws a line through the best values."
-  },
-  {
-    "id": "agent-leak-check",
-    "figure": "49,445",
-    "text": "That is how many ways one AI agent setup could leak private data. Having a person approve 29 of its 120 tools closes them all."
-  },
-  {
-    "id": "api-change-brief",
-    "figure": "20 of 468",
-    "text": "Plaid's API description changed 468 times in a year. This sample customer has 20 changes to check. The brief lists those and leaves out the rest."
-  },
-  {
-    "id": "four-tries",
-    "figure": "35%",
-    "text": "The best of nine models got 55% of calls right. It finished only 35% of jobs on all four tries. I recounted 3,492 recorded calls.",
-    "extra": {
-      "name": "Memo",
-      "href": "/memo/"
-    }
-  }
+ {
+  "id": "real-date",
+  "figure": "31%",
+  "text": "That is how many of 1,263 New York City projects finished within 30 days of the first date given. Type in your own date and see what happened to work like it."
+ },
+ {
+  "id": "what-moved",
+  "figure": "-£713K",
+  "text": "Autumn sales at a real gift shop rose £195,000 from one year to the next. The products it already sold brought in £713,000 less. New ones hid the drop."
+ },
+ {
+  "id": "sign-off",
+  "figure": "34 of 227",
+  "text": "That is how many of the government's most important AI uses report every safeguard in place. Check one of yours and get a decision you can copy."
+ },
+ {
+  "id": "stop-list",
+  "figure": "-$250K",
+  "text": "A new AI assistant is worth $900,000 a year in this sample plan. The work it pushes out is worth $1.15 million."
+ },
+ {
+  "id": "set-the-bar",
+  "figure": "551",
+  "text": "That many photos with a person in them got past Google's model at its usual setting. Say what a miss costs you, and it finds a better one."
+ },
+ {
+  "id": "plain-text",
+  "figure": "5 of 7",
+  "text": "Let an assistant see your screen, and it can read five of these seven encrypted messages. Turn each permission on and off to see why."
+ }
 ]

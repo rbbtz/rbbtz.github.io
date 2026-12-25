@@ -1,0 +1,11 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
+import { bySize, cheapest, count, fromCloud } from '../src/core.js';
+const D = JSON.parse(readFileSync(new URL('../data/scores.json', import.meta.url)));
+test('5,000 photos, 2,693 with people', () => assert.deepEqual([D.people.length, D.none.length], [2693, 2307]));
+test('at the usual bar of 50% it misses 551 and raises 16', () => { const c = count(D, 0.5); assert.deepEqual([c.missed, c.alarms], [551, 16]); });
+test('at 20% it misses 128 and raises 212', () => { const c = count(D, 0.2); assert.deepEqual([c.missed, c.alarms], [128, 212]); });
+test('raising the bar never catches more', () => { let m = -1; for (let b = 0.05; b < 0.95; b += 0.05) { const c = count(D, b); assert.ok(c.missed >= m); m = c.missed; } });
+test('a costlier miss lowers the bar', () => assert.ok(cheapest(D, 100, 1).bar < cheapest(D, 1, 1).bar));
+test('sizes add up to everyone', () => assert.equal(bySize(D, 0.5).reduce((s, g) => s + g.n, 0), 2693));
+test('reads a Cloud Vision answer', () => { const o = fromCloud({ responses: [{ localizedObjectAnnotations: [{ name: 'Person', score: 0.9, boundingPoly: { normalizedVertices: [{ y: 0.1 }, { x: 0.5, y: 0.1 }, { x: 0.5, y: 0.6 }, { y: 0.6 }] } }, { name: 'Car', score: 0.8, boundingPoly: { normalizedVertices: [] } }] }] }, 200, 100); assert.equal(o.length, 1); assert.deepEqual([o[0].x, o[0].y, o[0].w, o[0].h].map(Math.round), [0, 10, 100, 50]); });
+test('passes on an error from Cloud Vision', () => assert.throws(() => fromCloud({ responses: [{ error: { message: 'No image' } }] }, 1, 1), /No image/));

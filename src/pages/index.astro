@@ -1,59 +1,65 @@
 ---
 import { getCollection } from 'astro:content';
-import Card from '../components/Card.astro';
-import Filters from '../components/Filters.astro';
-import Shape from '../components/Shape.astro';
-import Tile from '../components/Tile.astro';
-import featured from '../content/featured.json';
-import order from '../content/projects.json';
 import Base from '../layouts/Base.astro';
 import { urlOf } from '../lib/project';
-import '../styles/home.css';
+import '../styles/work.css';
 
-const all = (await getCollection('projects')).map((e) => e.data);
-const byId = new Map(all.map((p) => [p.id, p]));
+const byId = new Map((await getCollection('projects')).map((e) => [e.data.id, e.data]));
 const need = (id: string) => byId.get(id) ?? (() => { throw new Error(`No project called ${id}`); })();
-const projects = order.map((o) => need(o.id));
-const cards = featured.map((f) => ({ ...f, project: need(f.id) }));
-const CODE = '<path d="M34 30 14 50l20 20M66 30l20 20-20 20" fill="none" stroke="var(--p)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="50" r="7" fill="var(--t)"/>';
-const SYSTEM = '<circle cx="30" cy="30" r="20" fill="var(--p)"/><rect x="54" y="10" width="38" height="38" rx="12" fill="var(--q)"/><rect x="10" y="56" width="38" height="34" rx="17" fill="var(--q)"/><circle cx="73" cy="73" r="17" fill="var(--t)"/>';
-const SAVE = '<path d="M50 12v38M33 36l17 17 17-17" fill="none" stroke="var(--p)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 58a6 6 0 0 1 6-6h8a6 6 0 0 1 6 5c2 8 9 13 18 13s16-5 18-13a6 6 0 0 1 6-5h8a6 6 0 0 1 6 6v18a14 14 0 0 1-14 14H26a14 14 0 0 1-14-14Z" fill="var(--q)"/>';
+// Six projects, each under the kind of job it suits.
+const SIX = [['dispute-drag', 'Payments'], ['ce-credit-tracker', 'Health tech'], ['off-script', 'AI quality'], ['import-check', 'Customer onboarding'], ['patch-first', 'Security'], ['real-date', 'Planning']];
 ---
-<Base title="Rob Betz, product manager" description="Thirty-four questions, answered. Live tools and code by Rob Betz, a product manager in Brooklyn." path="/">
-  <header class="hero">
-    <h1>Thirty-four questions, answered.</h1>
-    <div class="poster" aria-hidden="true"></div>
-    <p class="say"><span class="intro">I'm Rob Betz, a product manager in Brooklyn. I find problems that cost companies time and money, then build the tools to solve them.</span><span class="now" aria-hidden="true"></span></p>
-    <div class="row"><Filters projects={projects} /><button type="button" class="seek" data-search hidden>Search <kbd></kbd></button></div>
-    <nav class="pile" aria-label="All thirty-four projects">
-      {projects.map((p) => <a class={`on-${p.ground}`} data-f={p.fields.join(' ')} data-g={p.ground} data-n={p.name} data-a={p.answer} href={urlOf(p.id)} aria-label={p.question}><Shape glyph={p.glyph} /></a>)}
-    </nav>
-  </header>
-  <main>
-    <div class="stack">{cards.map((c, i) => <Card project={c.project} figure={c.figure} text={c.text} extra={c.extra} first={i === 0} />)}</div>
-    <section id="all" class="all" aria-labelledby="all-h">
-      <div class="top"><h2 id="all-h">All thirty-four</h2><Filters projects={projects} /></div>
-      <p class="sr" role="status" id="count"></p>
-      <ul class="wall">
-        {projects.map((p) => <Tile project={p} />)}
-        <li class="tile end on-coral"><Shape glyph={SYSTEM} /><h3><a href="/system/">See the design system</a></h3><p>Five colors, one typeface and three shapes hold all of it together.</p></li>
-        <li class="tile end on-ink"><Shape glyph={CODE} /><h3><a href="https://github.com/rbbtz?tab=repositories">See the code</a></h3><p>All of it is public on GitHub.</p></li>
-        <li class="tile end on-green" id="offline"><Shape glyph={SAVE} /><h3>Take it offline</h3><p id="offline-say">Open the page online once, and this saves every project to your device.</p><p class="foot"><button type="button" id="save" hidden>Save</button></p></li>
-      </ul>
-    </section>
-    <section class="about">
-      <h2>About</h2>
-      <div>
-        <p>I work in wearable technology and sports safety, where I took a protective headgear product from requirements to public release. Earlier I managed gallery software and medical education projects.</p>
-        <p>I scope integrations, untangle broken imports and settle product questions with SQL.</p>
-        <p>I trained in painting and art history. Every project shares one set of colors and draws its own problem.</p>
-        <p>These projects are independent and use public or invented data. <a href="https://github.com/rbbtz">More on GitHub</a>.</p>
-      </div>
-    </section>
-  </main>
-  <nav class="dock away" aria-label="Jump to a project">
-    {cards.map((c) => <a class={`on-${c.project.ground}`} href={`#${c.id}`}><Shape glyph={c.project.glyph} /><span>{c.project.name}</span></a>)}
-    <a class="every" href="#all"><b aria-hidden="true">{projects.length}</b><span>All thirty-four projects</span></a>
-  </nav>
-  <script>import '../home/main';</script>
+<Base title="Rob Betz, product manager" description="Four pieces of work by Rob Betz, a product manager in Brooklyn: gallery software, protective headgear, medical courses and a data audit." path="/">
+  <!-- Older project pages link to /#all. That list has its own page now. -->
+  <script is:inline>if (location.hash === '#all') location.replace('/all/');</script>
+  <div class="work">
+<header class="open">
+<nav class="bar" aria-label="Main"><a href="#top">Rob Betz</a><span><a href="/all/">All projects</a><a href="#about">About</a><a href="https://github.com/rbbtz">GitHub</a><button type="button" data-search hidden>Search<span class="sr"> projects</span></button></span></nav>
+<h1 id="top">I ship products and fix what slows them down.</h1>
+<p class="blurb">I'm Rob Betz, a product manager in Brooklyn. I've worked on software 500+ galleries and artists use every day, protective headgear and medical courses. I write the requirements, run the release and check the data myself.</p>
+<ol class="index" aria-label="Four pieces of work">
+<li class="on-coral"><a href="#records"><b>20 to 12</b><span>minutes to catalogue an artwork</span></a></li>
+<li class="on-ink"><a href="#headgear"><b>About 60%</b><span>fewer integration problems before a demo</span></a></li>
+<li class="on-blue"><a href="#courses"><b>On schedule</b><span>medical course launches</span></a></li>
+<li class="on-green"><a href="#audit"><b>78,687</b><span>artworks a filter would hide</span></a></li>
+</ol>
+</header>
+<main>
+<section class="case on-coral" id="records" aria-labelledby="h1a"><div class="story">
+<p class="role">Gallery software. I was the product manager.</p>
+<h2 id="h1a">Cataloguing one artwork took 20 minutes. We got it to 12.</h2>
+<h3>What was wrong</h3><p>Gallery staff typed every artwork into the system and patched the gaps by hand. That took about 20 minutes each time.</p>
+<h3>What I did</h3><ul><li>Read the support tickets and talked with users to find where the time went.</li><li>Ranked fixes by how many people each one helped and how much work it took.</li><li>Rebuilt data entry with engineering, then shipped it in sprints through staging.</li><li>Tracked who used it, which decided what we built next.</li></ul>
+<h3>What changed</h3><p>Each artwork took 40% less time, on a platform 500+ galleries and artists used daily.</p>
+</div><div class="panel" id="p-records"></div></section>
+
+<section class="case on-ink" id="headgear" aria-labelledby="h2a"><div class="story">
+<p class="role">Protective headgear with sensors. I was the product manager.</p>
+<h2 id="h2a">Problems kept surfacing right before demos. We cut them by about 60%.</h2>
+<h3>What was wrong</h3><p>The product joined hardware, sensors and software. Problems showed up where the three met, when there was little time left to fix them.</p>
+<h3>What I did</h3><ul><li>Set one standard test setup and one set of steps for every check.</li><li>Added checks on the sensor data itself.</li><li>Wrote requirements that engineering, design and fabrication all worked from.</li><li>Tested against performance and regulatory limits early, then ran a beta with a clear way to report bugs.</li></ul>
+<h3>What changed</h3><p>About 60% fewer integration problems before demos. The headgear went from requirements to public release.</p>
+</div><div class="panel" id="p-headgear"></div></section>
+
+<section class="case on-blue" id="courses" aria-labelledby="h3a"><div class="story">
+<p class="role">Medical education for clinicians. I was the project manager.</p>
+<h2 id="h3a">One late review can move a launch. A weekly <span class="nb">check-in</span> kept us on time.</h2>
+<h3>What was wrong</h3><p>Every course passed between medical faculty, partner agencies and client authors. Each group waited on the one before it.</p>
+<h3>What I did</h3><ul><li>Set up each course and its dashboard in the authoring platform.</li><li>Trained client authors to build their own modules.</li><li>Ran the review rounds and tracked every revision.</li><li>Fixed broken images, tables and quiz questions before release.</li></ul>
+<h3>What changed</h3><p>The weekly check-in kept programs on schedule for launch.</p>
+</div><div class="panel" id="p-courses"></div></section>
+
+<section class="case on-green" id="audit" aria-labelledby="h4a"><div class="story">
+<p class="role">The Met's public collection data. My own audit.</p>
+<h2 id="h4a">Filter by type and 78,687 artworks vanish. The records are fine.</h2>
+<h3>What was wrong</h3><p>The museum publishes 484,956 records. A count of empty fields says where data is missing. It can't say why, so it sends people to fix the wrong thing.</p>
+<h3>What I did</h3><ul><li>Checked every record in Python and SQL.</li><li>Compared samples with the museum's live system. That overturned two of my first conclusions.</li><li>Sorted each gap by cause: the filter, the export or the record.</li><li>Ranked the fixes and built a scorecard that runs with one command.</li></ul>
+<h3>What I recommended</h3><p>Fix the export of Asian Art titles first. It is the cheapest fix and it restores 28,653 names. <a href="https://github.com/rbbtz/met-metadata-audit">Read the audit</a>.</p>
+</div><div class="panel" id="p-audit"></div></section>
+
+<section class="products" id="products" aria-labelledby="ph"><div class="head"><h2 id="ph">Products I built on my own</h2><p>Six that work today, on public or invented data.</p></div><ul id="six">{SIX.map(([id, job]) => { const p = need(id); return <li><a href={urlOf(id)}><img src={`/img/work/${id}.webp`} alt="" width="720" height="378" loading="lazy" /><span>{job}</span><b>{p.question}</b><p>{p.answer}</p></a></li>; })}</ul><p class="more"><a class="btn" href="/all/">See all 43</a></p></section>
+<section class="about on-pale" id="about" aria-labelledby="ah"><h2 id="ah">I also trained as a painter.</h2><div><p>I have degrees in painting and art history, and a full stack engineering bootcamp. I can read an API doc, write the SQL and draw the screen.</p><p><b>Tools I use.</b> SQL, Python, REST APIs, Jira, Confluence, Figma, Amplitude and Claude Code.</p><p><a href="https://github.com/rbbtz">Code on GitHub</a></p></div></section>
+</main>
+  </div>
+  <script>import '../home/work';</script>
 </Base>
