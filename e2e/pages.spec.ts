@@ -62,6 +62,8 @@ for (const spot of ['circle', 'headline', 'answer', 'empty space'])
     const circle = page.locator('.pile a[data-n="First Glance"]');
     await circle.tap();
     await expect(page.locator('.now')).toContainText('Tap again to open.');
+    // Leave time for a page that should not be opening yet.
+    await page.waitForTimeout(1000);
     await expect(page).toHaveURL('/');
     if (spot === 'circle') await circle.tap();
     else if (spot === 'headline') await page.locator('.poster').tap();
