@@ -1,25 +1,25 @@
-# Thirty questions, answered
+# Thirty-four questions, answered
 
 **The home page for my projects, and the system that holds them together.** [Open it](https://rbbtz.github.io/)
 
 [![Test and publish](https://github.com/rbbtz/rbbtz.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/rbbtz/rbbtz.github.io/actions/workflows/deploy.yml)
 
-![Thirty soft circles piled under the words Thirty questions, answered](public/img/share.jpg)
+![Soft circles piled under the words Thirty-four questions, answered](public/img/share.jpg)
 
 ## The problem
 
-Thirty projects live in thirty repositories with their own code. Someone who opened one from a link had no way to reach the others, and each page had to be learned from scratch.
+Thirty-four projects live in thirty-four repositories with their own code. Someone who opened one from a link had no way to reach the others, and each page had to be learned from scratch.
 
 ## What it does
 
 | Feature | Why it is there |
 |---|---|
 | One dock on every project | Home, notes, search and the next project are always one tap away |
-| Search with Command K or Control K | Thirty is too many to scan for one topic |
+| Search with Command K or Control K | That is too many to scan for one topic |
 | Notes on each project | The problem, the call I made, its known limits and what I would measure |
 | A shape opens into its page | You can see where you came from, and where you return to |
 | [Design system](https://rbbtz.github.io/system/) | Five colors, one typeface and three shapes, with the contrast of every pair worked out |
-| Take it offline | All thirty projects open without internet |
+| Take it offline | Every project opens without internet |
 
 ## How it is built
 
@@ -39,7 +39,7 @@ Thirty projects live in thirty repositories with their own code. Someone who ope
 
 ## Tradeoffs
 
-- **One address for the dock.** A change here reaches thirty projects at once, and so does a mistake. The checks run before anything is published.
+- **One address for the dock.** A change here reaches every project at once, and so does a mistake. The checks run before anything is published.
 - **The pile is decoration.** Every project is also in a plain list, and the page works without JavaScript.
 - **Notes repeat some of each README.** A recruiter reads the page and an engineer reads the repository, so both need them.
 

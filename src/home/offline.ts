@@ -59,11 +59,11 @@ function rest() {
   const had = remember();
   button.disabled = false;
   button.textContent = had ? 'Save again' : 'Save';
-  if (had) say.textContent = 'Saved on this device. All thirty projects open without internet.';
+  if (had) say.textContent = 'Saved on this device. Every project opens without internet.';
 }
 if ('serviceWorker' in navigator && 'caches' in window && location.protocol !== 'file:') {
   navigator.serviceWorker.register('/sw.js').catch(() => {});
-  shelf().then((l) => { if (!remember()) say.textContent = `Save all thirty projects to this device and open them without internet. About ${l.mb} MB.`; }).catch(() => {});
+  shelf().then((l) => { if (!remember()) say.textContent = `Save every project to this device and open it without internet. About ${l.mb} MB.`; }).catch(() => {});
   button.hidden = false;
   rest();
   button.addEventListener('click', async () => {

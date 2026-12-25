@@ -1,8 +1,36 @@
 [
-  { "id": "patch-first", "figure": "1 of 92", "text": "That is how many holes in Apache Superset 3.0.0 are on the government list of holes used in attacks. A severity score marks 34 as urgent. Paste your own dependency file to sort yours." },
-  { "id": "four-tries", "figure": "35%", "text": "The best of nine models got 55% of calls right. It finished only 35% of jobs on all four tries. I recounted 3,492 recorded calls.", "extra": { "name": "Memo", "href": "/memo/" } },
-  { "id": "model-bill", "figure": "$15", "text": "Or $4,640, for the same 10,000 requests a day. It reads live prices, turns words into a monthly bill and draws a line through the best values." },
-  { "id": "second-look", "figure": "40%", "text": "Read that much of its list and you catch 85% of dangerous recalls. It still misses 107, so never skip the rest. Tested on 3,665 recalls it had never seen." },
-  { "id": "spoof-check", "figure": "168", "text": "That many of 647 popular domains let fakes through. Type your own to see where a fake would land and copy the record that stops it." },
-  { "id": "true-spend", "figure": "$2,916", "text": "The bank shows $4,786 out. Transfers, card payments and refunds are not spending, so they come out. The account is invented." }
+  {
+    "id": "patch-first",
+    "figure": "1 of 92",
+    "text": "That is how many holes in Apache Superset 3.0.0 are on the government list of holes used in attacks. A severity score marks 34 as urgent. Paste your own dependency file to sort yours."
+  },
+  {
+    "id": "import-check",
+    "figure": "137",
+    "text": "That many of 243 rows in a sample customer file can load today. Another 103 wait for an answer, and one answer from the customer frees 78 of them."
+  },
+  {
+    "id": "model-bill",
+    "figure": "$15",
+    "text": "Or $4,640, for the same 10,000 requests a day. It reads live prices, turns words into a monthly bill and draws a line through the best values."
+  },
+  {
+    "id": "agent-leak-check",
+    "figure": "49,445",
+    "text": "That is how many ways one AI agent setup could leak private data. Having a person approve 29 of its 120 tools closes them all."
+  },
+  {
+    "id": "api-change-brief",
+    "figure": "20 of 468",
+    "text": "Plaid's API description changed 468 times in a year. This sample customer has 20 changes to check. The brief lists those and leaves out the rest."
+  },
+  {
+    "id": "four-tries",
+    "figure": "35%",
+    "text": "The best of nine models got 55% of calls right. It finished only 35% of jobs on all four tries. I recounted 3,492 recorded calls.",
+    "extra": {
+      "name": "Memo",
+      "href": "/memo/"
+    }
+  }
 ]

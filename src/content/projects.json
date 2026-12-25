@@ -36,6 +36,62 @@
     }
   },
   {
+    "id": "import-check",
+    "name": "Import Check",
+    "ground": "blue",
+    "fields": [
+      "product"
+    ],
+    "question": "How much of this customer file can load today?",
+    "answer": "137 of 243 sample rows. One answer from the customer frees 78 more.",
+    "glyph": "<rect x=\"12\" y=\"14\" width=\"76\" height=\"20\" rx=\"10\" fill=\"var(--p)\"/><circle cx=\"22\" cy=\"24\" r=\"5.5\" fill=\"var(--q)\"/><rect x=\"12\" y=\"40\" width=\"76\" height=\"20\" rx=\"10\" fill=\"var(--p)\"/><circle cx=\"22\" cy=\"50\" r=\"5.5\" fill=\"var(--q)\"/><rect x=\"12\" y=\"66\" width=\"76\" height=\"20\" rx=\"10\" fill=\"var(--q)\"/><circle cx=\"22\" cy=\"76\" r=\"5.5\" fill=\"var(--t)\"/>",
+    "notes": {
+      "problem": "Customer data arrives with mixed dates and shortened codes. A script guesses and loads the wrong thing quietly.",
+      "choice": "A blocked row beats a wrong row. A missing record gets noticed and a wrong date does not.",
+      "limit": "It reads CSV files and matches column names in English only.",
+      "stack": "JavaScript, Node",
+      "measure": "Days from receiving a customer's file to having it loaded."
+    }
+  },
+  {
+    "id": "api-change-brief",
+    "name": "API Change Brief",
+    "ground": "ink",
+    "fields": [
+      "dev",
+      "money"
+    ],
+    "question": "Which API changes matter to this customer?",
+    "answer": "Plaid's API description changed 468 times in a year. This sample customer has 20 to check.",
+    "glyph": "<rect x=\"35\" y=\"10\" width=\"9\" height=\"26\" rx=\"4.5\" fill=\"var(--q)\"/><rect x=\"56\" y=\"10\" width=\"9\" height=\"26\" rx=\"4.5\" fill=\"var(--q)\"/><path d=\"M24 40a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v8a26 26 0 0 1-52 0Z\" fill=\"var(--p)\"/><path d=\"M50 74v5c0 8 8 10 14 10h16\" fill=\"none\" stroke=\"var(--p)\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "notes": {
+      "problem": "Release notes are written for everyone. The one line that breaks a customer is easy to miss.",
+      "choice": "It starts from the endpoints one customer uses and writes only what they need to hear.",
+      "limit": "It compares descriptions, not behavior. A new default would slip through.",
+      "stack": "JavaScript, Node, OpenAPI",
+      "measure": "Customer integrations that fail after a release because of a change they were not told about."
+    }
+  },
+  {
+    "id": "agent-leak-check",
+    "name": "Agent Leak Check",
+    "ground": "blue",
+    "fields": [
+      "ai",
+      "dev"
+    ],
+    "question": "How could an AI agent leak private data?",
+    "answer": "49,445 ways in one setup. Approving 29 of 120 tools by hand closes them all.",
+    "glyph": "<path d=\"M50 8C62 26 80 42 80 60a30 30 0 0 1-60 0C20 42 38 26 50 8Z\" fill=\"var(--p)\"/><path d=\"M36 60a14 14 0 0 0 14 14\" fill=\"none\" stroke=\"var(--q)\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "notes": {
+      "problem": "Each tool an agent connects to looks safe alone. Three together can carry private data out.",
+      "choice": "It finds the smallest set of tools a person must approve to close every path.",
+      "limit": "It judges what tools could do, not what an agent will do.",
+      "stack": "JavaScript, Node, Model Context Protocol",
+      "measure": "Agents that go live with no open path."
+    }
+  },
+  {
     "id": "model-bill",
     "name": "Model Bill",
     "ground": "coral",
@@ -52,6 +108,81 @@
       "limit": "The score averages many tests. It cannot say how well a model does your job.",
       "stack": "JavaScript, OpenRouter API",
       "measure": "Gap between the planned AI bill and the first real one."
+    }
+  },
+  {
+    "id": "missed-event",
+    "name": "Missed Event",
+    "ground": "blue",
+    "fields": [
+      "dev",
+      "money"
+    ],
+    "question": "Which customers does your app have wrong?",
+    "answer": "4 of 8 in the sample. Their updates came late, twice or never. The customers are invented.",
+    "glyph": "<path d=\"M22 22v56M50 22 78 78\" fill=\"none\" stroke=\"var(--p)\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M78 22v14\" fill=\"none\" stroke=\"var(--p)\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"22\" cy=\"22\" r=\"13\" fill=\"var(--p)\"/><circle cx=\"50\" cy=\"22\" r=\"13\" fill=\"var(--p)\"/><circle cx=\"78\" cy=\"22\" r=\"13\" fill=\"var(--p)\"/><circle cx=\"22\" cy=\"78\" r=\"13\" fill=\"var(--q)\"/><circle cx=\"78\" cy=\"78\" r=\"13\" fill=\"var(--t)\"/>",
+    "notes": {
+      "problem": "Payment companies tell an app about every change by webhook. Some arrive late, twice or never, and nothing shows an error.",
+      "choice": "It starts from the customers who are wrong now, not from a list of failed messages.",
+      "limit": "It assumes a handler that writes whatever arrives. It cannot see what the app really stored.",
+      "measure": "Hours from a lost event to the customer being put right.",
+      "stack": "JavaScript, Web Crypto, Node"
+    }
+  },
+  {
+    "id": "off-script",
+    "name": "Off Script",
+    "ground": "coral",
+    "fields": [
+      "ai",
+      "product"
+    ],
+    "question": "What did the support bot make up?",
+    "answer": "In 158 of 4,592 recorded calls it pointed a customer to something its rules never mention.",
+    "glyph": "<path d=\"M14 30a16 16 0 0 1 16-16h40a16 16 0 0 1 16 16v26a16 16 0 0 1-16 16H46L26 88V72a14 14 0 0 1-12-14Z\" fill=\"var(--p)\"/><rect x=\"28\" y=\"28\" width=\"30\" height=\"9\" rx=\"4.5\" fill=\"var(--q)\"/><rect x=\"28\" y=\"46\" width=\"44\" height=\"12\" rx=\"6\" fill=\"var(--t)\"/>",
+    "notes": {
+      "problem": "A support bot sounds sure when it is wrong. A company can be held to what its bot promised.",
+      "choice": "The bot's own words never count as a source, or one invention would excuse the next.",
+      "limit": "It knows eight kinds of place and one kind of promise. A bot can make up much more.",
+      "measure": "Made-up claims per thousand calls, before and after a change to the rules.",
+      "stack": "JavaScript, Node, recorded AI calls"
+    }
+  },
+  {
+    "id": "adds-up",
+    "name": "Adds Up",
+    "ground": "pale",
+    "fields": [
+      "health"
+    ],
+    "question": "Can this insurer's report be true?",
+    "answer": "162 of 329 reports print the typical wait as zero. One average is impossible.",
+    "glyph": "<rect x=\"12\" y=\"16\" width=\"32\" height=\"68\" rx=\"16\" fill=\"none\" stroke=\"var(--p)\" stroke-width=\"13\"/><path d=\"M60 26l28 28M88 26 60 54\" fill=\"none\" stroke=\"var(--t)\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"74\" cy=\"78\" r=\"9\" fill=\"var(--p)\"/>",
+    "notes": {
+      "problem": "Health insurers must now publish how often they refuse care and how long they take. Nobody checks the arithmetic first.",
+      "choice": "Several sites already rank insurers. This one asks whether the numbers can be true.",
+      "limit": "Numbers can add up and still be wrong. The reports come from six payers, not from all of them.",
+      "measure": "Reports corrected before the March 31 deadline.",
+      "stack": "SQL, SQLite, Python, JavaScript"
+    }
+  },
+  {
+    "id": "box-check",
+    "name": "Box Check",
+    "ground": "ink",
+    "fields": [
+      "health",
+      "ai"
+    ],
+    "question": "Is the box in your hand recalled?",
+    "answer": "It reads a photo and checks it against real FDA recalls. Tested on drawn labels, not real boxes.",
+    "glyph": "<path d=\"M12 34V22a10 10 0 0 1 10-10h12M66 12h12a10 10 0 0 1 10 10v12M88 66v12a10 10 0 0 1-10 10H66M34 88H22a10 10 0 0 1-10-10V66\" fill=\"none\" stroke=\"var(--p)\" stroke-width=\"8\" stroke-linecap=\"round\"/><rect x=\"28\" y=\"30\" width=\"44\" height=\"40\" rx=\"10\" fill=\"var(--q)\"/><circle cx=\"50\" cy=\"50\" r=\"10\" fill=\"var(--t)\"/>",
+    "notes": {
+      "problem": "A recall names lots. The person holding the box has a phone, not a spreadsheet.",
+      "choice": "A lot read from print can never clear a box. Only a barcode or a person can.",
+      "limit": "I tested it on drawn labels photographed by a program, not on real boxes.",
+      "measure": "Recalled boxes found at the shelf before they reach a patient.",
+      "stack": "JavaScript, WebAssembly, computer vision, openFDA"
     }
   },
   {
@@ -146,44 +277,6 @@
     }
   },
   {
-    "id": "api-change-brief",
-    "name": "API Change Brief",
-    "ground": "ink",
-    "fields": [
-      "dev",
-      "money"
-    ],
-    "question": "Which API changes matter to this customer?",
-    "answer": "Plaid's API description changed 468 times in a year. This sample customer has 20 to check.",
-    "glyph": "<rect x=\"35\" y=\"10\" width=\"9\" height=\"26\" rx=\"4.5\" fill=\"var(--q)\"/><rect x=\"56\" y=\"10\" width=\"9\" height=\"26\" rx=\"4.5\" fill=\"var(--q)\"/><path d=\"M24 40a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v8a26 26 0 0 1-52 0Z\" fill=\"var(--p)\"/><path d=\"M50 74v5c0 8 8 10 14 10h16\" fill=\"none\" stroke=\"var(--p)\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
-    "notes": {
-      "problem": "Release notes are written for everyone. The one line that breaks a customer is easy to miss.",
-      "choice": "It starts from the endpoints one customer uses and writes only what they need to hear.",
-      "limit": "It compares descriptions, not behavior. A new default would slip through.",
-      "stack": "JavaScript, Node, OpenAPI",
-      "measure": "Customer integrations that fail after a release because of a change they were not told about."
-    }
-  },
-  {
-    "id": "agent-leak-check",
-    "name": "Agent Leak Check",
-    "ground": "blue",
-    "fields": [
-      "ai",
-      "dev"
-    ],
-    "question": "How could an AI agent leak private data?",
-    "answer": "49,445 ways in one setup. Approving 29 of 120 tools by hand closes them all.",
-    "glyph": "<path d=\"M50 8C62 26 80 42 80 60a30 30 0 0 1-60 0C20 42 38 26 50 8Z\" fill=\"var(--p)\"/><path d=\"M36 60a14 14 0 0 0 14 14\" fill=\"none\" stroke=\"var(--q)\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
-    "notes": {
-      "problem": "Each tool an agent connects to looks safe alone. Three together can carry private data out.",
-      "choice": "It finds the smallest set of tools a person must approve to close every path.",
-      "limit": "It judges what tools could do, not what an agent will do.",
-      "stack": "JavaScript, Node, Model Context Protocol",
-      "measure": "Agents that go live with no open path."
-    }
-  },
-  {
     "id": "cache-break",
     "name": "Cache Break",
     "ground": "coral",
@@ -236,24 +329,6 @@
       "limit": "The effect of each fix is an assumption you set.",
       "stack": "JavaScript, Node",
       "measure": "Months the portfolio stays under 0.5 percent."
-    }
-  },
-  {
-    "id": "import-check",
-    "name": "Import Check",
-    "ground": "blue",
-    "fields": [
-      "product"
-    ],
-    "question": "How much of this customer file can load today?",
-    "answer": "137 of 243 sample rows. One answer from the customer frees 78 more.",
-    "glyph": "<rect x=\"12\" y=\"14\" width=\"76\" height=\"20\" rx=\"10\" fill=\"var(--p)\"/><circle cx=\"22\" cy=\"24\" r=\"5.5\" fill=\"var(--q)\"/><rect x=\"12\" y=\"40\" width=\"76\" height=\"20\" rx=\"10\" fill=\"var(--p)\"/><circle cx=\"22\" cy=\"50\" r=\"5.5\" fill=\"var(--q)\"/><rect x=\"12\" y=\"66\" width=\"76\" height=\"20\" rx=\"10\" fill=\"var(--q)\"/><circle cx=\"22\" cy=\"76\" r=\"5.5\" fill=\"var(--t)\"/>",
-    "notes": {
-      "problem": "Customer data arrives with mixed dates and shortened codes. A script guesses and loads the wrong thing quietly.",
-      "choice": "A blocked row beats a wrong row. A missing record gets noticed and a wrong date does not.",
-      "limit": "It reads CSV files and matches column names in English only.",
-      "stack": "JavaScript, Node",
-      "measure": "Days from receiving a customer's file to having it loaded."
     }
   },
   {

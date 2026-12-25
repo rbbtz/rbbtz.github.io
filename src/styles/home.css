@@ -11,7 +11,7 @@ h1 { font-size: clamp(44px, 12vw, 200px); line-height: .9; letter-spacing: -.04e
 .js .poster { display: block; height: 47svh; min-height: 250px; }
 .poster b { display: block; white-space: nowrap; font-weight: 720; line-height: .94; letter-spacing: -.02em; font-stretch: var(--w, 100%); transform-origin: 0 50%; animation: pull .5s var(--spring); }
 @keyframes pull { from { font-stretch: 25%; } }
-.say { position: relative; margin-top: 10px; font-size: clamp(17px, 1.5vw, 28px); line-height: 1.35; font-weight: 500; min-height: 2.7em; max-width: 60ch; text-wrap: balance; }
+.say { position: relative; margin-top: 26px; font-size: clamp(17px, 1.5vw, 28px); line-height: 1.35; font-weight: 500; min-height: 2.7em; max-width: 60ch; text-wrap: balance; }
 .now { display: none; }
 .hero[data-g] .intro { visibility: hidden; }
 .hero[data-g] .now { display: block; position: absolute; inset: 0; }
@@ -124,10 +124,13 @@ main { padding: var(--gap); }
   .card:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
   .card:nth-child(even) .tell { order: -1; }
 }
+@media (max-height: 700px) and (min-width: 861px) {
+  .js .poster { height: 40svh; min-height: 210px; }
+}
 @media (max-height: 520px) {
   .hero { min-height: 460px; }
   .js .poster { height: 44svh; min-height: 130px; }
-  .say { max-width: none; min-height: 1.4em; }
+  .say { max-width: none; margin-top: 18px; min-height: 1.4em; }
 }
 @media (max-width: 860px) {
   h1 { font-size: 11.5vw; }
