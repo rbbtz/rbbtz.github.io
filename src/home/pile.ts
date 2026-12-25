@@ -93,19 +93,21 @@ function size() {
   }
 }
 
+// A phone can hand a tap to a circle the finger only came close to, so listen for touch on the whole page.
+let touch = matchMedia('(hover: none)').matches;
+addEventListener('pointerdown', (e) => { touch = e.pointerType === 'touch'; }, true);
+
 for (const d of items) {
   const { el } = d;
-  let start: { x: number; y: number; dx: number; dy: number } | null = null, moved = false, touch = false, was: Item | null = null;
+  let start: { x: number; y: number; dx: number; dy: number } | null = null, moved = false;
   el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch' && !held) point(d); });
   el.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch' && !held) leaving = setTimeout(point, 160, null); });
   el.addEventListener('focus', () => { if (el.matches(':focus-visible')) point(d); });
   el.addEventListener('blur', () => { leaving = setTimeout(point, 60, null); });
   el.addEventListener('dragstart', (e) => e.preventDefault());
   el.addEventListener('pointerdown', (e) => {
-    touch = e.pointerType === 'touch';
-    was = up;
     moved = false;
-    if (touch || still.matches || e.button) return;
+    if (e.pointerType === 'touch' || still.matches || e.button) return;
     start = { x: e.clientX, y: e.clientY, dx: d.x - e.clientX, dy: d.y - e.clientY };
     el.setPointerCapture(e.pointerId);
   });
@@ -135,7 +137,7 @@ for (const d of items) {
     if (moved) {
       e.preventDefault();
       moved = false;
-    } else if (touch && was !== d && e.isTrusted) {
+    } else if (touch && e.detail && !(tapped && up === d)) {
       e.preventDefault();
       ask(d);
     }
@@ -150,7 +152,7 @@ hero.addEventListener('click', (e) => {
   const box = hero.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
   const near = items.find((d) => !d.gone && Math.hypot(d.x - x, d.y - y) < d.r + 10);
   if (near && near !== up) ask(near);
-  else up.el.click();
+  else location.assign(up.el.href);
 });
 // Coming back from a project starts fresh.
 addEventListener('pageshow', (e) => { if (e.persisted) point(null); });
