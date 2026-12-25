@@ -177,6 +177,7 @@
 "/import-check/src/style.css",
 "/missed-event/",
 "/missed-event/data/sample.js",
+"/missed-event/examples/handler.mjs",
 "/missed-event/src/app.js",
 "/missed-event/src/core.js",
 "/missed-event/src/font.woff2",
