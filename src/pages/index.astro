@@ -23,7 +23,7 @@ const SAVE = '<path d="M50 12v38M33 36l17 17 17-17" fill="none" stroke="var(--p)
   <header class="hero">
     <h1>Thirty questions, answered.</h1>
     <div class="poster" aria-hidden="true"></div>
-    <p class="say"><span class="intro">I'm Rob Betz, a product manager in Brooklyn. I take a problem companies have now, build a tool for it and say where it falls short.</span><span class="now" aria-hidden="true"></span></p>
+    <p class="say"><span class="intro">I'm Rob Betz, a product manager in Brooklyn. I find problems that cost companies time and money, then build the tools to solve them.</span><span class="now" aria-hidden="true"></span></p>
     <div class="row"><Filters projects={projects} /><button type="button" class="seek" data-search hidden>Search <kbd></kbd></button></div>
     <nav class="pile" aria-label="All thirty projects">
       {projects.map((p) => <a class={`on-${p.ground}`} data-f={p.fields.join(' ')} data-g={p.ground} data-n={p.name} data-a={p.answer} href={urlOf(p.id)} aria-label={p.question}><Shape glyph={p.glyph} /></a>)}

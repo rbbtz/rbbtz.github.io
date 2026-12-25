@@ -77,7 +77,9 @@ function size() {
   H = hero.clientHeight;
   const row = need('.row', hero);
   const room = Math.max(120, H - (row.offsetTop + row.offsetHeight) - 12);
-  const r = Math.min(86, Math.sqrt((W * room * 0.6) / (items.length * Math.PI)));
+  // Narrow pages stack higher in places, so leave more air under the buttons.
+  const fill = W < 700 ? 0.46 : 0.6;
+  const r = Math.min(86, Math.sqrt((W * room * fill) / (items.length * Math.PI)));
   for (const d of items) {
     d.r = r * d.k;
     d.el.style.setProperty('--d', `${(d.r * 2).toFixed(1)}px`);

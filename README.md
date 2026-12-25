@@ -16,7 +16,7 @@ Thirty projects live in thirty repositories with their own code. Someone who ope
 |---|---|
 | One dock on every project | Home, notes, search and the next project are always one tap away |
 | Search with Command K or Control K | Thirty is too many to scan for one topic |
-| Notes on each project | The problem, the call I made, where it falls short and what I would measure |
+| Notes on each project | The problem, the call I made, its known limits and what I would measure |
 | A shape opens into its page | You can see where you came from, and where you return to |
 | [Design system](https://rbbtz.github.io/system/) | Five colors, one typeface and three shapes, with the contrast of every pair worked out |
 | Take it offline | All thirty projects open without internet |

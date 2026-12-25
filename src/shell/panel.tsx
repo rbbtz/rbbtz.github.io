@@ -65,7 +65,7 @@ function Notes({ project: p }: { project: Project }) {
       <dl>
         <Row title="The problem">{p.notes.problem}</Row>
         <Row title="The call I made">{p.notes.choice}</Row>
-        <Row title="Where it falls short">{p.notes.limit}</Row>
+        <Row title="Known limits">{p.notes.limit}</Row>
         <Row title="What I would measure">{p.notes.measure}</Row>
         <Row title="Built with">{p.notes.stack}</Row>
       </dl>

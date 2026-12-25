@@ -150,6 +150,7 @@ main { padding: var(--gap); }
   .tile h3, .wide h3 { font-size: 22px; margin: 2px 0 0; width: auto; grid-column: 2; }
   .tile p, .tools { grid-column: 2; }
   .top { padding-inline: 10px; }
+  .js .hero { padding-bottom: 180px; }
   .hero .pick { margin-inline: -16px; padding-inline: 16px; }
   .pick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -18px; padding: 6px 18px; width: 100vw; }
   .pick button { flex: none; }
