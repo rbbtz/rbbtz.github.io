@@ -50,3 +50,40 @@ test('notes open from a tile and close again', async ({ page }) => {
   await notes.getByRole('button', { name: 'Close' }).click();
   await expect(notes).toBeHidden();
 });
+
+for (const spot of ['circle', 'headline', 'answer', 'empty space'])
+  test(`a second tap on the ${spot} opens the project`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'A mouse opens it with one click');
+    await page.route('**/first-glance/', (r) => r.fulfill({ contentType: 'text/html', body: 'First Glance' }));
+    await page.goto('/');
+    await page.waitForTimeout(2500);
+    await page.locator('.hero .pick button', { hasText: 'Design' }).tap();
+    await page.waitForTimeout(2500);
+    const circle = page.locator('.pile a[data-n="First Glance"]');
+    await circle.tap();
+    await expect(page.locator('.now')).toContainText('Tap again to open.');
+    // Leave time for a page that should not be opening yet.
+    await page.waitForTimeout(1000);
+    await expect(page).toHaveURL('/');
+    if (spot === 'circle') await circle.tap();
+    else if (spot === 'headline') await page.locator('.poster').tap();
+    else if (spot === 'answer') await page.locator('.now').tap();
+    else {
+      const row = await page.locator('.hero .row').boundingBox();
+      await page.touchscreen.tap(200, (row?.y ?? 0) + (row?.height ?? 0) + 20);
+    }
+    await expect(page).toHaveURL(/\/first-glance\/$/);
+  });
+
+test('the circles stay on the page when its height changes a little', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Phone toolbars cause this');
+  await page.goto('/');
+  await page.waitForTimeout(3000);
+  const size = page.viewportSize();
+  if (!size) throw new Error('No viewport');
+  await page.setViewportSize({ width: size.width, height: size.height - 70 });
+  await page.waitForTimeout(2500);
+  // Circles turn, which widens their boxes, so measure from the center.
+  const under = await page.locator('.hero').evaluate((h) => Math.max(...[...h.querySelectorAll<HTMLElement>('.pile a:not(.out)')].map((a) => { const b = a.getBoundingClientRect(); return (b.top + b.bottom + a.offsetHeight) / 2; })) - h.getBoundingClientRect().bottom);
+  expect(under).toBeLessThanOrEqual(1);
+});
