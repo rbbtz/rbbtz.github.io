@@ -1,0 +1,10 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { BLOCKS, CHAT, WAYS, clean, reach, readable } from '../src/core.js';
+const S = (...a) => new Set(a), all = S(...WAYS.map((w) => w.id)), every = S(...BLOCKS.map((b) => b.id));
+test('with no access nothing is readable', () => assert.equal(readable(S(), S()), 0));
+test('with every access everything is', () => assert.equal(readable(all, S()), CHAT.length));
+test('blocking pictures does not stop an assistant that uses your apps', () => assert.equal(readable(S('screen', 'hands'), S('noshot')), CHAT.length));
+test('pictures alone miss older messages', () => assert.equal(readable(S('screen'), S()), 5));
+test('hiding alert text closes alerts', () => assert.equal(readable(S('alerts'), S('quiet')), 0));
+test('with every block on, what was copied out still leaks', () => { const left = CHAT.filter((m) => reach(m, all, every).length); assert.equal(left.length, 2); });
+test('95% a step is 21% over 30 steps', () => assert.equal(Math.round(clean(0.95, 30) * 100), 21));

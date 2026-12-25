@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Trade</title>
+<meta name="description" content="A history of pigments told as products: where fourteen colors came from, what they cost, and what they teach a business.">
+<meta name="author" content="Rob Betz">
+<link rel="canonical" href="https://rbbtz.github.io/color-trade/">
+<meta property="og:type" content="website"><meta property="og:title" content="Color Trade"><meta property="og:description" content="A history of pigments told as products: where fourteen colors came from, what they cost, and what they teach a business."><meta property="og:url" content="https://rbbtz.github.io/color-trade/"><meta property="og:image" content="https://rbbtz.github.io/color-trade/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231f3a9e'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23f0b323'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="src/font.woff2">
+<link rel="stylesheet" href="src/system.css">
+<link rel="stylesheet" href="src/style.css">
+<!-- The dock, search and notes shared by every project. The page works without them. -->
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } html { view-transition-name: stage; }</style>
+<link rel="stylesheet" href="https://rbbtz.github.io/shell.css">
+<script type="module" src="https://rbbtz.github.io/shell.js"></script>
+</head>
+<body>
+<main>
+<div class="stage" id="stage"><header class="bar"><p>Color Trade</p><a href="https://rbbtz.github.io/">Rob Betz</a></header>
+<section class="hero"><canvas id="powder" aria-hidden="true"></canvas><div class="tell" id="tell" aria-live="polite"></div></section>
+<div class="rail" id="rail" role="group" aria-label="Fourteen colors, oldest first. Use the arrow keys."></div></div>
+<section class="panel threads"><h2>What they have in common</h2><div class="row" id="themes" role="group" aria-label="Pick a pattern"></div><div class="swatches" id="set"></div><p class="say" id="themesay" role="status"></p></section>
+<section class="panel game"><div><h2>Guess the recipe</h2><p id="ask" role="status"></p><div class="opts" id="opts"></div></div><div class="chip" id="chip"></div></section>
+<section class="panel facts" aria-label="About this tool"><div><h2 class="mid">How to read it</h2><ul><li>Colors run from oldest to newest.</li><li>Three of them are dyes, which soak in, and the rest are pigments, which sit on top: Tyrian purple, cochineal and mauve are the dyes.</li><li>Every story links to its source.</li></ul></div><div><h2 class="mid">What it cannot show you</h2><ul><li>The true color. A screen cannot match a powder, and pigments change with grain, oil and light.</li><li>Every color. These fourteen were chosen for what they teach.</li><li>Exact dates for the oldest ones. Scholars still argue about them.</li></ul></div><div><h2 class="mid">About the texture</h2><ul><li>The powder is drawn by code. It is not a photograph of the material.</li><li>Grain size is a design choice, coarse for ground stone and fine for lab-made colors.</li></ul></div></section>
+</main>
+<footer><p>By <a href="https://github.com/rbbtz">Rob Betz</a></p><p><a href="https://github.com/rbbtz/color-trade">See the code</a></p><p><a href="https://rbbtz.github.io/#all">All my projects</a></p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

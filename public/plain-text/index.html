@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plain Text</title>
+<meta name="description" content="Shows which encrypted messages an AI assistant can read on your phone, and what stops it.">
+<meta name="author" content="Rob Betz">
+<link rel="canonical" href="https://rbbtz.github.io/plain-text/">
+<meta property="og:type" content="website"><meta property="og:title" content="Plain Text"><meta property="og:description" content="Shows which encrypted messages an AI assistant can read on your phone, and what stops it."><meta property="og:url" content="https://rbbtz.github.io/plain-text/"><meta property="og:image" content="https://rbbtz.github.io/plain-text/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23a5c8d1'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23f48067'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="src/font.woff2">
+<link rel="stylesheet" href="src/system.css">
+<link rel="stylesheet" href="src/style.css">
+<!-- The dock, search and notes shared by every project. The page works without them. -->
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } html { view-transition-name: stage; }</style>
+<link rel="stylesheet" href="https://rbbtz.github.io/shell.css">
+<script type="module" src="https://rbbtz.github.io/shell.js"></script>
+</head>
+<body>
+<main>
+<div class="stage"><header class="bar"><p>Plain Text</p><a href="https://rbbtz.github.io/">Rob Betz</a></header>
+<section class="hero"><div class="say"><h1 id="headline">The lock still works</h1><p class="lede" id="lede">Encryption protects a message on its way to you. An AI assistant reads it after it arrives.</p><h2 class="mid" id="ways-h">Let the assistant</h2><div class="opts" id="ways" role="group" aria-labelledby="ways-h"></div><h2 class="mid" id="blocks-h">Fight back</h2><div class="opts" id="blocks" role="group" aria-labelledby="blocks-h"></div></div>
+<div class="phone" id="phone"><p class="top">Ana</p><ol id="chat"></ol></div></section></div>
+<section class="panel party"><div><h2>&#8220;Plan my birthday&#8221;</h2><p>To do that alone, an assistant needs your contacts, calendar, location, card, browser and messages. Then it takes many steps in a row, and each one can go wrong.</p></div><div><p class="big" id="odds"></p><label for="each">Each step goes right <b id="eachval"></b> of the time</label><input type="range" id="each" min="80" max="100" step="0.5" value="95"><label for="steps">Steps in the job: <b id="stepsval"></b></label><input type="range" id="steps" min="1" max="60" value="30"></div></section>
+<section class="panel points"><h2>What Signal&#39;s president is warning about</h2><p>Meredith Whittaker is President of the Signal Foundation. These are her points in my words, each with its source.</p><ol id="points"></ol></section>
+<section class="panel ask"><h2>What to ask before you allow an assistant</h2><ul id="asks"></ul><p><button class="btn full" type="button" id="copy">Copy the questions</button></p></section>
+<section class="panel facts" aria-label="About this tool"><div><h2 class="mid">How it works</h2><ul><li>The chat is invented. Each switch follows what the platform documents.</li><li>A picture of the screen fails when an app blocks it. Reading the text on screen is a separate route.</li><li>What was copied to a calendar or saved as a file is outside the app, so the app cannot protect it.</li></ul></div><div><h2 class="mid">What it cannot tell you</h2><ul><li>What a named assistant does today. Platforms change, and makers do not document all of it.</li><li>Whether an answer stays on the phone. The questions above help you find out.</li><li>That Signal agrees. I have no connection to Signal, and this is not its product.</li></ul></div><div><h2 class="mid">Sources for the switches</h2><ul><li><a href="https://signal.org/blog/signal-doesnt-recall/">Signal on blocking screenshots</a>, May 2025.</li><li><a href="https://developer.android.com/security/fraud-prevention/activities">Android on FLAG_SECURE</a>.</li><li><a href="https://android-developers.googleblog.com/2025/12/enhancing-android-security-stop-malware.html">Android on marking views sensitive</a>, December 2025.</li></ul></div></section>
+</main>
+<footer><p>By <a href="https://github.com/rbbtz">Rob Betz</a></p><p><a href="https://github.com/rbbtz/plain-text">See the code</a></p><p><a href="https://rbbtz.github.io/#all">All my projects</a></p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

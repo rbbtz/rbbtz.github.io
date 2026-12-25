@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Date</title>
+<meta name="description" content="Turns a planned finish date into a realistic one, using what happened to 2,220 real projects.">
+<meta name="author" content="Rob Betz">
+<link rel="canonical" href="https://rbbtz.github.io/real-date/">
+<meta property="og:type" content="website"><meta property="og:title" content="Real Date"><meta property="og:description" content="Turns a planned finish date into a realistic one, using what happened to 2,220 real projects."><meta property="og:url" content="https://rbbtz.github.io/real-date/"><meta property="og:image" content="https://rbbtz.github.io/real-date/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f48067'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23253122'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="src/font.woff2">
+<link rel="stylesheet" href="src/system.css">
+<link rel="stylesheet" href="src/style.css">
+<!-- The dock, search and notes shared by every project. The page works without them. -->
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } html { view-transition-name: stage; }</style>
+<link rel="stylesheet" href="https://rbbtz.github.io/shell.css">
+<script type="module" src="https://rbbtz.github.io/shell.js"></script>
+</head>
+<body>
+<main>
+<div class="stage"><header class="bar"><p>Real Date</p><a href="https://rbbtz.github.io/">Rob Betz</a></header>
+<section class="hero"><h1 id="headline">Most dates do not hold</h1><p class="lede">New York City publishes when it expects each building project to finish. I followed the first date given for each one to see which held.</p>
+<figure><div id="field" role="img"></div><figcaption class="key"><span><i class="d keep"></i>On time or within 30 days</span><span><i class="d late"></i>Finished late</span><span><i class="d open"></i>Late and still not finished</span></figcaption></figure></section></div>
+<section class="panel try"><div><h2>What is your date worth?</h2><form id="form"><div><label for="start">Work starts</label><input class="field" type="date" id="start" required></div><div><label for="due">You promised</label><input class="field" type="date" id="due" required></div><div class="wide"><label for="stage">Where it is now</label><select class="field" id="stage"><option value="0">Still deciding what to build</option><option value="1">Designing it</option><option value="2">Choosing who builds it</option><option value="3" selected>Building it</option></select></div></form></div><div id="answer" class="answer" role="status"></div></section>
+<section class="panel own"><div><h2>Use your own record</h2><p>City construction is not software. Paste your finished work and the page will judge you by your own past instead.</p><p class="row"><button class="btn" type="button" id="sample">Load an example</button><button class="btn" type="button" id="city" hidden>Go back to the city</button></p><p class="note" id="ownsay" role="status">Nothing leaves this browser.</p></div><div><label for="own">Name, start, promised, finished</label><textarea class="field" id="own" spellcheck="false" placeholder="Checkout redesign, 2026-01-12, 2026-03-30, 2026-06-02"></textarea></div></section>
+<section class="panel facts" aria-label="About this tool"><div><h2 class="mid">How it works</h2><ul><li>It finds projects at the same stage with a plan of similar length.</li><li>Unfinished projects count as not yet. Leaving them out would make every date look better.</li><li>When too few have finished, it says so instead of guessing.</li></ul></div><div><h2 class="mid">What it cannot tell you</h2><ul><li>Why your project is late.</li><li>Whether city construction moves like your team. Your own record is the better guide.</li><li>What happened before the city began publishing in 2023. Some first dates here had already moved.</li></ul></div><div><h2 class="mid">Where the data comes from</h2><ul><li><a href="https://data.cityofnewyork.us/d/95tx-snak">Capital Projects Dashboard, schedule history</a>, NYC Open Data, read on December 25, 2026.</li><li>2,220 projects. 1,263 had a date that came due. The other 957 are not due yet.</li></ul></div></section>
+</main>
+<footer><p>By <a href="https://github.com/rbbtz">Rob Betz</a></p><p><a href="https://github.com/rbbtz/real-date">See the code</a></p><p><a href="https://rbbtz.github.io/#all">All my projects</a></p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set the Bar</title>
+<meta name="description" content="Shows how sure an AI camera should be before it speaks up, tested on 5,000 photos with one of Google&#39;s vision models.">
+<meta name="author" content="Rob Betz">
+<link rel="canonical" href="https://rbbtz.github.io/set-the-bar/">
+<meta property="og:type" content="website"><meta property="og:title" content="Set the Bar"><meta property="og:description" content="Shows how sure an AI camera should be before it speaks up, tested on 5,000 photos with one of Google&#39;s vision models."><meta property="og:url" content="https://rbbtz.github.io/set-the-bar/"><meta property="og:image" content="https://rbbtz.github.io/set-the-bar/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23253122'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23f48067'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="src/font.woff2">
+<link rel="stylesheet" href="src/system.css">
+<link rel="stylesheet" href="src/style.css">
+<!-- The dock, search and notes shared by every project. The page works without them. -->
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } html { view-transition-name: stage; }</style>
+<link rel="stylesheet" href="https://rbbtz.github.io/shell.css">
+<script type="module" src="https://rbbtz.github.io/shell.js"></script>
+</head>
+<body>
+<main>
+<div class="stage"><header class="bar"><p>Set the Bar</p><a href="https://rbbtz.github.io/">Rob Betz</a></header>
+<section class="hero"><h1 id="headline">It misses 1 in 5</h1><p class="lede">An AI camera gives a score for every person it thinks it sees. Someone has to decide how high that score must be. Drag the line.</p>
+<div class="chart"><canvas id="dots" aria-hidden="true"></canvas><label class="sr" for="bar">How sure it must be, in percent</label><input type="range" id="bar" min="5" max="95" value="50"></div>
+<div class="tally" id="tally" role="status"></div></section></div>
+<section class="panel price"><div><h2>What does each mistake cost?</h2><p>The right setting depends on the job. A camera that stops a machine cannot miss a person. One that counts shoppers can.</p><div class="row" id="jobs" role="group" aria-label="Pick a job"></div></div><div><div class="costs"><div><label for="miss">Cost of one missed person</label><input class="field" id="miss" inputmode="numeric" value="50"></div><div><label for="alarm">Cost of one false alarm</label><input class="field" id="alarm" inputmode="numeric" value="1"></div></div><p class="best" id="best" role="status"></p><p><button class="btn full" type="button" id="use">Move the line there</button></p></div></section>
+<section class="panel size"><h2>Who does it miss?</h2><p>Mostly people who are far away.</p><div id="sizes"></div></section>
+<section class="panel live"><div><h2>Try it on a photo</h2><p>Google&#39;s model runs inside this page. Your photo is not uploaded.</p><div class="row" id="samples" role="group" aria-label="Sample photos"></div><p class="row"><label class="btn full" for="file">Use your photo</label><input class="sr" type="file" id="file" accept="image/*"></p><p class="note" id="say" role="status"></p><details><summary>Compare with Google Cloud Vision</summary><p>Cloud Vision is Google&#39;s larger paid service. With your own key, the page sends this photo to Google and draws both answers. The key stays in this tab and is gone when you close it.</p><label for="key">Cloud Vision API key</label><input class="field" id="key" type="password" autocomplete="off"><p><button class="btn" type="button" id="cloud">Ask Cloud Vision</button></p></details></div><div class="view"><canvas id="view" role="img" aria-label="The photo, with a box around each person found"></canvas></div></section>
+<section class="panel facts" aria-label="About this tool"><div><h2 class="mid">How I tested it</h2><ul><li>I ran Google&#39;s <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/object_detector">EfficientDet-Lite0</a> on all 5,000 photos in the COCO 2017 validation set.</li><li>People had already marked who is in each photo. 2,693 have someone in them.</li><li>One photo counts as one chance. If it finds any person, it is a catch.</li></ul></div><div><h2 class="mid">What it cannot tell you</h2><ul><li>How it does on your cameras. These are everyday photos, not security footage.</li><li>Whether Cloud Vision does better. I wrote that link from Google&#39;s guide and have not run it with a key.</li><li>Who someone is. It finds people and does not recognize them.</li></ul></div><div><h2 class="mid">Where the photos come from</h2><ul><li><a href="https://cocodataset.org">COCO</a>, Lin and others, 2014. The page keeps only the scores.</li><li><span id="credits"></span></li></ul></div></section>
+</main>
+<footer><p>By <a href="https://github.com/rbbtz">Rob Betz</a></p><p><a href="https://github.com/rbbtz/set-the-bar">See the code</a></p><p><a href="https://rbbtz.github.io/#all">All my projects</a></p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

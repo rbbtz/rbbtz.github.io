@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seen Before</title>
+<meta name="description" content="Finds a photo that was used before, even after it was cropped, flipped or taken from a screenshot.">
+<meta name="author" content="Rob Betz">
+<link rel="canonical" href="https://rbbtz.github.io/seen-before/">
+<meta property="og:type" content="website"><meta property="og:title" content="Seen Before"><meta property="og:description" content="Finds a photo that was used before, even after it was cropped, flipped or taken from a screenshot."><meta property="og:url" content="https://rbbtz.github.io/seen-before/"><meta property="og:image" content="https://rbbtz.github.io/seen-before/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f5ecc2'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23f48067'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="src/font.woff2">
+<link rel="stylesheet" href="src/system.css">
+<link rel="stylesheet" href="src/style.css">
+<!-- The dock, search and notes shared by every project. The page works without them. -->
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } html { view-transition-name: stage; }</style>
+<link rel="stylesheet" href="https://rbbtz.github.io/shell.css">
+<script type="module" src="https://rbbtz.github.io/shell.js"></script>
+</head>
+<body>
+<main>
+<div class="stage"><header class="bar"><p>Seen Before</p><a href="https://rbbtz.github.io/">Rob Betz</a></header>
+<section class="hero"><h1 id="headline">Same room, new listing</h1><p class="lede">People reuse photos in fake rentals, damage claims and resale listings. They crop or flip them so an exact match fails. Pick a room, change it, and see if it is still caught.</p>
+<div class="bench"><div class="mine"><canvas id="mine" role="img" aria-label="The changed photo"></canvas><div class="row" id="edits" role="group" aria-label="Change the photo"></div></div><div class="found" id="found" role="status"></div></div>
+<div class="shelf" id="shelf" role="group" aria-label="Photos already on file"></div>
+<p class="row"><label class="btn" for="file">Check your photo</label><input class="sr" type="file" id="file" accept="image/*"><label class="btn" for="add">Add photos to the file</label><input class="sr" type="file" id="add" accept="image/*" multiple></p></section></div>
+<section class="panel tested"><h2>Do not trust one cut-off</h2><p id="testsay"></p><div class="lines" id="lines"></div><p class="slide"><label for="line">Call it a match above <b id="lineval"></b></label><input type="range" id="line" min="45" max="95" value="77"></p><p class="note" id="linesay" role="status"></p></section>
+<section class="panel facts" aria-label="About this tool"><div><h2 class="mid">How it works</h2><ul><li>Google&#39;s <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/image_embedder">MobileNet V3 image embedder</a> turns each photo into 1,024 numbers.</li><li>It ranks the photos on file by how close those numbers are.</li><li>A clear match is flagged. An unclear one goes to a person.</li></ul></div><div><h2 class="mid">What it cannot tell you</h2><ul><li>Whether anyone meant to cheat. A landlord can reuse their own photo.</li><li>That two photos show the same room from different corners. It finds copies, not places.</li><li>How it holds up on millions of photos. I tested it against 2,000.</li></ul></div><div><h2 class="mid">Where the photos come from</h2><ul><li><a href="https://cocodataset.org">COCO</a>, Lin and others, 2014. I tested 500 photos with eight changes each.</li><li><span id="credits"></span></li></ul></div></section>
+</main>
+<footer><p>By <a href="https://github.com/rbbtz">Rob Betz</a></p><p><a href="https://github.com/rbbtz/seen-before">See the code</a></p><p><a href="https://rbbtz.github.io/#all">All my projects</a></p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

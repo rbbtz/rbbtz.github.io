@@ -1,0 +1,16 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
+import { at, curve, judge, kept, plus, readOwn, when } from '../src/core.js';
+const H = JSON.parse(readFileSync(new URL('../data/history.json', import.meta.url)));
+const R = H.rows.map(([agency, name, stage, lead, done, dur, seen]) => ({ agency, name, stage, lead, done, dur, seen }));
+const r = (lead, dur, done) => ({ lead, dur, done, stage: 1 });
+test('kept allows 30 days and no more', () => { assert.equal(kept(r(100, 130, 1)), true); assert.equal(kept(r(100, 131, 1)), false); });
+test('open work is unknown until it is overdue', () => { assert.equal(kept(r(100, 90, 0)), null); assert.equal(kept(r(100, 200, 0)), false); });
+test('with nothing left open the curve is a plain count', () => { const c = curve([r(10, 10, 1), r(10, 20, 1), r(10, 30, 1), r(10, 40, 1)]); assert.equal(at(c, 2), 0.5); assert.equal(at(c, 4), 1); });
+test('open work holds the curve down', () => { const c = curve([r(10, 10, 1), r(10, 15, 0), r(10, 20, 1)]); assert.ok(Math.abs(at(c, 1) - 1 / 3) < 1e-9); assert.equal(at(c, 2), 1); });
+test('a textbook case: 6 patients', () => { const c = curve([r(1, 1, 1), r(1, 2, 1), r(1, 2, 0), r(1, 3, 1), r(1, 4, 0), r(1, 5, 1)]); assert.ok(Math.abs(at(c, 3) - (1 - (5 / 6) * (4 / 5) * (2 / 3))) < 1e-9); });
+test('when refuses to answer from a handful', () => { const c = curve(Array.from({ length: 10 }, (_, i) => r(10, i + 1, 1))); assert.equal(when(c, 0.5), null); });
+test('the record: 390 of 1,263 dates were kept', () => { const k = R.map(kept).filter((x) => x !== null); assert.equal(k.length, 1263); assert.equal(k.filter(Boolean).length, 390); });
+test('says nothing when too few have finished', () => assert.equal(judge(R, '2027-01-01', '2027-12-31', 1).half, null));
+test('a longer plan gives a later date', () => { const a = judge(R, '2027-01-01', '2027-12-31', 3); assert.ok(a.like >= 60); assert.ok(a.half > '2027-12-31'); assert.ok(a.onTime < 0.5); });
+test('reads a pasted record and names bad lines', () => { const o = readOwn('name,start,planned,finished\nA,2025-01-01,2025-03-01,2025-04-01\nB,2025-01-01,2025-03-01,\nC,2025-05-01,2025-03-01,', '2026-01-01'); assert.equal(o.rows.length, 2); assert.equal(o.rows[1].done, 0); assert.deepEqual(o.bad, [4]); });
+test('dates add up across a leap day', () => assert.equal(plus('2028-02-28', 2), '2028-03-01'));
