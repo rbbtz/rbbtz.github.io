@@ -23,12 +23,12 @@ a { color: inherit; text-underline-offset: 4px; }
 
 /* Sanzo Wada, A Dictionary of Color Combinations, no. 341, with the pale yellow of no. 320, which shares its blue. */
 :root { --ink: #253122; --green: #437742; --coral: #f48067; --blue: #a5c8d1; --pale: #f5ecc2; }
+:where(.card, .dock a) { --p: var(--ink); --q: #fff; --t: var(--coral); }
 .four-tries { --c: var(--blue); }
-.first-glance { --c: var(--coral); }
+.model-bill, .true-spend { --c: var(--coral); --t: var(--pale); }
 .second-look { --c: var(--pale); }
-.ce-credit-tracker { --c: var(--ink); --on: #fff; --a: var(--coral); --go: var(--coral); --go-on: var(--ink); }
-.true-spend { --c: var(--blue); }
-.shady-side { --c: var(--green); --on: #fff; --a: var(--ink); --go: #fff; --go-on: var(--ink); }
+.patch-first { --c: var(--ink); --on: #fff; --p: #fff; --q: var(--coral); --t: var(--blue); --a: var(--coral); --go: var(--coral); --go-on: var(--ink); }
+.spoof-check { --c: var(--green); --on: #fff; --p: #fff; --q: var(--ink); --t: var(--coral); --a: var(--ink); --go: #fff; --go-on: var(--ink); }
 
 /* The opening: thirty symbols fall into a pile. Point at one and its question fills the poster. */
 .hero { --ground: #fff; --type: var(--ink); position: relative; min-height: max(100svh, 600px); padding: clamp(14px, 1.8vw, 30px) clamp(16px, 2vw, 34px) 0; background: var(--ground); color: var(--type); overflow: clip; transition: background-color .3s; display: flex; flex-direction: column; }
