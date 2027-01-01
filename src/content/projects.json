@@ -76,6 +76,101 @@
   }
  },
  {
+  "id": "ship-or-hold",
+  "name": "Ship or Hold",
+  "ground": "coral",
+  "fields": [
+   "ai",
+   "product"
+  ],
+  "question": "Is the new AI version ready to ship?",
+  "answer": "It got 21 of 24 right, up from 13. It still should not ship.",
+  "glyph": "<rect x=\"14\" y=\"14\" width=\"28\" height=\"72\" rx=\"14\" fill=\"var(--p)\"/><circle cx=\"71\" cy=\"31\" r=\"17\" fill=\"var(--t)\"/><path d=\"M57 71l10 10 19-20\" fill=\"none\" stroke=\"var(--p)\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  "notes": {
+   "problem": "A new version scores better on average, so it goes out. The average hides the answers it made up.",
+   "choice": "Any failed check holds the release. A better average never cancels one out.",
+   "limit": "The sample is 24 questions about an invented museum.",
+   "measure": "Releases rolled back, before and after a team starts using it.",
+   "stack": "Qwen2.5, exact McNemar test, JavaScript"
+  }
+ },
+ {
+  "id": "asked-for",
+  "name": "Asked For",
+  "ground": "blue",
+  "fields": [
+   "product",
+   "lead"
+  ],
+  "question": "What are customers really asking for?",
+  "answer": "Dark mode was the second most mentioned request. Only two customers wanted it.",
+  "glyph": "<rect x=\"10\" y=\"16\" width=\"80\" height=\"18\" rx=\"9\" fill=\"var(--p)\"/><rect x=\"10\" y=\"41\" width=\"56\" height=\"18\" rx=\"9\" fill=\"var(--t)\"/><rect x=\"10\" y=\"66\" width=\"32\" height=\"18\" rx=\"9\" fill=\"var(--q)\"/>",
+  "notes": {
+   "problem": "The customer who writes most often ends up steering the roadmap.",
+   "choice": "It counts customers, not messages. The AI groups and quotes, and code does the ranking.",
+   "limit": "The 40 messages are invented. It does not know what a fix would cost.",
+   "measure": "Share of shipped items that three or more customers asked for.",
+   "stack": "Claude Sonnet 5.6, JavaScript"
+  }
+ },
+ {
+  "id": "teach-back",
+  "name": "Teach Back",
+  "ground": "green",
+  "fields": [
+   "product",
+   "ai"
+  ],
+  "question": "Did the company guide really say that?",
+  "answer": "All 30 quiz questions in the sample trace back to a sentence in the guide.",
+  "glyph": "<path d=\"M50 28c-10-9-24-11-38-9v55c14-2 28 0 38 9 10-9 24-11 38-9V19c-14-2-28 0-38 9Z\" fill=\"var(--p)\"/><path d=\"M50 32v46\" stroke=\"var(--t)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  "notes": {
+   "problem": "AI writes training quickly and can add a rule nobody wrote. A new hire cannot tell.",
+   "choice": "A lesson without proof is removed and the reason is shown. Fixing it quietly would hide the mistake.",
+   "limit": "The store, its guide and the twelve people are invented. A person still has to read each lesson.",
+   "measure": "How often new staff get the most missed rule right a month later.",
+   "stack": "Claude Sonnet 5.6, JavaScript"
+  }
+ },
+ {
+  "id": "who-agreed",
+  "name": "Who Agreed",
+  "ground": "ink",
+  "fields": [
+   "lead",
+   "ai"
+  ],
+  "question": "Did anyone say yes to this ticket?",
+  "answer": "Across 12 invented meetings it found all 33 tickets, each in the owner's own words.",
+  "glyph": "<circle cx=\"32\" cy=\"32\" r=\"18\" fill=\"var(--p)\"/><circle cx=\"70\" cy=\"38\" r=\"14\" fill=\"var(--q)\"/><path d=\"M26 72l15 14 33-28\" fill=\"none\" stroke=\"var(--t)\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  "notes": {
+   "problem": "AI meeting notes give jobs to people who said maybe, said no or were on leave.",
+   "choice": "No quote, no ticket. A job nobody took is shown as open instead of going to whoever spoke last.",
+   "limit": "It has not been tested on long, messy, real meetings.",
+   "measure": "Tickets sent back because the owner never agreed.",
+   "stack": "Claude Sonnet 5.6, JavaScript"
+  }
+ },
+ {
+  "id": "reply-check",
+  "name": "Reply Check",
+  "ground": "pale",
+  "fields": [
+   "product",
+   "ai"
+  ],
+  "question": "What did the customer's email settle?",
+  "answer": "In the sample, one reply can free 97 rows that were stuck.",
+  "glyph": "<rect x=\"10\" y=\"22\" width=\"80\" height=\"56\" rx=\"14\" fill=\"var(--p)\"/><path d=\"M24 38l26 20 26-20\" fill=\"none\" stroke=\"var(--t)\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  "notes": {
+   "problem": "A new customer answers by email with half an answer, a guess and a promise to check.",
+   "choice": "It changes only what their own words support, and a person approves each change.",
+   "limit": "The clinic and every reply are invented, and the replies were written for this test.",
+   "measure": "Days from first file to all rows loaded.",
+   "stack": "Claude, JavaScript"
+  }
+ },
+ {
   "id": "set-the-bar",
   "name": "Set the Bar",
   "ground": "ink",
