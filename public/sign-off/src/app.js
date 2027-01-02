@@ -20,6 +20,8 @@ function show(r, b) {
   $('one').replaceChildren(el('div', {}, el('h2', { text: r.name }), el('p', { class: 'by', text: `${r.full}${r.kind ? `. ${r.kind}` : ''}` }), r.what ? el('p', { text: r.what + (/[.!?]$/.test(r.what) ? '' : r.what.length > 415 ? '...' : '.') }) : null, el('p', { class: 'note', text: r.what ? 'Description as the agency wrote it.' : '' })), el('ul', { class: 'marks' }, ...GUARDS.map((g, i) => el('li', {}, el('i', { class: CLS[r.marks[i]] }), el('b', { text: g.name }), el('span', { text: SAY[r.marks[i]] })))));
 }
 grid();
+// The strips are thinner than a finger, so sliding along them picks each one in turn.
+$('grid').addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('#grid button'); if (b && b !== cur) b.click(); });
 const mine = { high: true, live: false, marks: [...'yy~yynyy'] };
 mine.marks = [...'yyyy~y~?'];
 $('asks').append(...GUARDS.map((g, i) => el('fieldset', {}, el('legend', { text: g.ask }), el('div', { class: 'three' }, ...[['y', 'Yes'], ['~', 'Not yet'], ['n', 'Not needed']].map(([v, t]) => el('label', {}, el('input', { type: 'radio', name: g.id, value: v, checked: mine.marks[i] === v || (v === '~' && mine.marks[i] === '?'), onchange: () => { mine.marks[i] = v; judge(); } }), el('span', { text: t })))))));
