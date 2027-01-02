@@ -11,6 +11,8 @@ function show(s, b) {
   $('one').replaceChildren(el('div', {}, el('h2', { text: s.name }), el('p', { class: 'latin', text: s.latin })), el('div', {}, el('p', { class: 'big', text: pct(s.risk) }), el('p', { text: `lost, after allowing for age. The city average is ${pct(base)}.` })), el('div', {}, el('p', { class: 'say', text: Math.abs(d) < 0.05 ? 'About the same as the average tree.' : d < 0 ? `It dies ${pct(-d)} less often than the average tree planted in the same years.` : `It dies ${pct(d)} more often than the average tree planted in the same years.` }), el('p', { class: 'note', text: `${num(s.lost)} of ${num(s.planted)} are gone. The true figure is probably between ${pct(s.lo)} and ${pct(s.hi)}.` })));
 }
 show(best, $('grove').children[0]);
+// The strips are thinner than a finger, so sliding along them picks each one in turn.
+$('grove').addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('#grove button'); if (b && b !== cur) b.click(); });
 function plan() {
   const n = Number($('trees').value), c = Number($('cost').value), m = Number($('most').value) / 100; $('o-trees').textContent = num(n); $('o-cost').textContent = `$${num(c)}`; $('o-most').textContent = pct(m);
   const a = lost(cityMix(L, n)), mix = betterMix(L, n, m), b = lost(mix), left = n - mix.reduce((s, x) => s + x.n, 0), save = a - b;
